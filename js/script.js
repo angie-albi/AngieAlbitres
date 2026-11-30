@@ -1,4 +1,4 @@
-/* Tema e anno. La lingua e le interazioni arrivano negli step successivi. */
+/* Tema, lingua, reveal, copia email e menu. */
 
 (function () {
   var root = document.documentElement;
@@ -264,4 +264,119 @@
   }
 
   applyLanguage(resolveLang());
+})();
+
+/* Reveal, copia email, torna su, menu mobile. */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reveals = document.querySelectorAll(".reveal");
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < reveals.length; i++) {
+      reveals[i].classList.add("is-in");
+    }
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      for (var n = 0; n < entries.length; n++) {
+        if (entries[n].isIntersecting) {
+          entries[n].target.classList.add("is-in");
+          observer.unobserve(entries[n].target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    for (var j = 0; j < reveals.length; j++) {
+      observer.observe(reveals[j]);
+    }
+  }
+
+  function phrase(group, key, fallback) {
+    var lang = (window.AA && window.AA.lang) || "it";
+    var pack = window.I18N && window.I18N[lang] && window.I18N[lang][group];
+    return (pack && pack[key]) || fallback;
+  }
+
+  var copyButton = document.getElementById("copy-email");
+  var toastNode = document.getElementById("copy-toast");
+
+  function showToast(message) {
+    var text = document.getElementById("copy-toast-text");
+    if (text) {
+      text.textContent = message;
+    }
+    if (window.bootstrap && toastNode) {
+      window.bootstrap.Toast.getOrCreateInstance(toastNode, { delay: 2400 }).show();
+    } else if (window.AA && window.AA.announce) {
+      window.AA.announce(message);
+    }
+  }
+
+  function fallbackCopy(value) {
+    var field = document.createElement("textarea");
+    field.value = value;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.inset = "0";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    document.body.removeChild(field);
+    return ok;
+  }
+
+  if (copyButton) {
+    copyButton.addEventListener("click", function () {
+      var email = copyButton.getAttribute("data-email") || "";
+      var done = function (ok) {
+        showToast(ok
+          ? phrase("contact", "copied", "Email copiata negli appunti.")
+          : phrase("contact", "copyFail", "Non sono riuscita a copiare l'email. Selezionala a mano."));
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(function () {
+          done(true);
+        }).catch(function () {
+          done(fallbackCopy(email));
+        });
+      } else {
+        done(fallbackCopy(email));
+      }
+    });
+  }
+
+  var toTop = document.querySelector(".to-top");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("is-on", window.scrollY > 480);
+    }, { passive: true });
+  }
+
+  var menu = document.getElementById("mobile-menu");
+  if (menu) {
+    var menuLinks = menu.querySelectorAll("a[href^='#']");
+    for (var m = 0; m < menuLinks.length; m++) {
+      menuLinks[m].addEventListener("click", function () {
+        if (!window.bootstrap) {
+          return;
+        }
+        var instance = window.bootstrap.Offcanvas.getInstance(menu);
+        if (instance) {
+          instance.hide();
+        }
+      });
+    }
+  }
+
+  document.body.addEventListener("activate.bs.scrollspy", function (event) {
+    var href = event.relatedTarget && event.relatedTarget.getAttribute("href");
+    var mobile = document.querySelectorAll(".mobile-links a");
+    for (var s = 0; s < mobile.length; s++) {
+      mobile[s].classList.toggle("active", mobile[s].getAttribute("href") === href);
+    }
+  });
 })();
