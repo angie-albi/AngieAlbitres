@@ -100,26 +100,30 @@
   }
   </script>
 </head>
-<body id="top" data-bs-spy="scroll" data-bs-target="#primary-nav" data-bs-root-margin="0px 0px -45%" data-bs-smooth-scroll="true">
+<body id="top" data-bs-spy="scroll" data-bs-target="#primary-nav" data-bs-root-margin="0px 0px -55%" data-bs-smooth-scroll="true">
   <a class="skip-link" href="#contenuto" data-i18n="a11y.skip">Vai al contenuto</a>
   <div id="status-live" class="visually-hidden" aria-live="polite"></div>
 
   <header class="site-header">
     <div class="shell header-bar">
-      <a class="brand" href="#top" aria-label="Home" data-i18n-attr="aria-label:a11y.home">
+      <a class="brand" href="#top" aria-label="AA, inizio" data-i18n-attr="aria-label:a11y.home">
         <span aria-hidden="true">AA</span>
       </a>
 
-      <nav id="primary-nav" class="primary-nav" aria-label="Sezioni" data-i18n-attr="aria-label:nav.primary">
-        <div class="nav-links">
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="mobile-menu" aria-labelledby="mobile-menu-title">
+        <div class="offcanvas-header">
+          <p class="offcanvas-title" id="mobile-menu-title" data-i18n="nav.menuTitle">Menu</p>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Chiudi" data-i18n-attr="aria-label:nav.close"></button>
+        </div>
+        <nav id="primary-nav" class="offcanvas-body nav-links" aria-label="Sezioni" data-i18n-attr="aria-label:nav.primary">
           <a class="nav-link" href="#chi-sono" data-i18n="nav.about">Chi sono</a>
           <a class="nav-link" href="#stack" data-i18n="nav.stack">Stack</a>
           <a class="nav-link" href="#progetti" data-i18n="nav.projects">Progetti</a>
           <a class="nav-link" href="#esperienza" data-i18n="nav.experience">Esperienza</a>
           <a class="nav-link" href="#formazione" data-i18n="nav.education">Formazione</a>
           <a class="nav-link" href="#contatti" data-i18n="nav.contact">Contatti</a>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
       <div class="header-tools">
         <nav class="lang-switch" aria-label="Lingua" data-i18n-attr="aria-label:a11y.lang">
@@ -138,28 +142,14 @@
     </div>
   </header>
 
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="mobile-menu" aria-labelledby="mobile-menu-title">
-    <div class="offcanvas-header">
-      <p class="offcanvas-title" id="mobile-menu-title" data-i18n="nav.menuTitle">Menu</p>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Chiudi" data-i18n-attr="aria-label:nav.close"></button>
-    </div>
-    <nav class="offcanvas-body mobile-links" aria-label="Sezioni" data-i18n-attr="aria-label:nav.primary">
-      <a href="#chi-sono" data-i18n="nav.about">Chi sono</a>
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
-      <a href="#progetti" data-i18n="nav.projects">Progetti</a>
-      <a href="#esperienza" data-i18n="nav.experience">Esperienza</a>
-      <a href="#formazione" data-i18n="nav.education">Formazione</a>
-      <a href="#contatti" data-i18n="nav.contact">Contatti</a>
-    </nav>
-  </div>
-
   <main id="contenuto">
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="kicker" data-i18n="hero.hello">Ciao!</p>
-          <h1 id="hero-title" class="hero-name" data-i18n="hero.name">Angie Melissa Albitres Farro</h1>
+          <h1 id="hero-title" class="hero-name" translate="no" data-i18n="hero.name">Angie Melissa Albitres Farro</h1>
           <p class="hero-role" data-i18n="hero.role">Junior Software Developer</p>
+          <p class="hero-profile" data-i18n="hero.profile">Studentessa di Informatica prossima alla laurea, con esperienza aziendale su applicativi gestionali (Laravel/PHP) e solide basi in Java e SQL. Il diploma in Sistemi Informativi Aziendali affianca alle competenze tecniche una chiara visione dei processi aziendali.</p>
           <p class="hero-studies" data-i18n="hero.studies">Laureanda in Informatica @ UPO</p>
           <p class="pill">
             <span class="pill-dot" aria-hidden="true"></span>
@@ -193,10 +183,6 @@
           <p class="terminal-cmd"><span class="prompt" aria-hidden="true">$</span> <span data-i18n="hero.term.cmd">whoami</span></p>
           <dl class="terminal-list">
             <div>
-              <dt data-i18n="hero.term.role">ruolo</dt>
-              <dd data-i18n="hero.term.roleValue">Junior Software Developer</dd>
-            </div>
-            <div>
               <dt data-i18n="hero.term.city">città</dt>
               <dd data-i18n="hero.term.cityValue">Saluggia, Vercelli</dd>
             </div>
@@ -205,8 +191,12 @@
               <dd data-i18n="hero.term.stackValue">Java, SQL, PHP/Laravel</dd>
             </div>
             <div>
-              <dt data-i18n="hero.term.status">stato</dt>
-              <dd data-i18n="hero.term.statusValue">disponibile subito</dd>
+              <dt data-i18n="hero.term.thesis">tesi</dt>
+              <dd data-i18n="hero.term.thesisValue">RAG con LLM locale</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.term.languages">lingue</dt>
+              <dd data-i18n="hero.term.languagesValue">IT · ES · EN</dd>
             </div>
           </dl>
         </div>
@@ -215,20 +205,20 @@
 
     <section class="section reveal" id="chi-sono" aria-labelledby="about-title">
       <div class="shell prose">
-        <h2 id="about-title" data-i18n="about.title">Chi Sono</h2>
+        <h2 id="about-title" data-i18n="about.title">Chi sono</h2>
         <p data-i18n-html="about.body">Laureanda in Informatica presso l'Università del Piemonte Orientale <strong>immediatamente disponibile</strong> per un inserimento operativo. Unisco un'esperienza aziendale sullo sviluppo di applicativi gestionali enterprise (<strong>PHP/Laravel</strong>) a solide basi in <strong>Java, SQL</strong> e architetture modernizzate. Il diploma in <strong>Sistemi Informativi Aziendali</strong> mi permette di comprendere fin da subito i processi di business dietro ai requisiti software.</p>
       </div>
     </section>
 
     <section class="section reveal" id="stack" aria-labelledby="stack-title">
       <div class="shell">
-        <h2 id="stack-title" data-i18n="stack.title">Tech Stack</h2>
+        <h2 id="stack-title" data-i18n="stack.title">Tech stack</h2>
         <div class="bento">
           <article class="panel bento-wide">
             <h3 data-i18n="stack.languages">Linguaggi</h3>
             <ul class="tech-list">
               <li>
-                <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#000000" d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></svg></span>
+                <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></svg></span>
                 <span data-i18n="stack.java">Java</span>
               </li>
               <li>
@@ -273,7 +263,7 @@
                 <span data-i18n="stack.node">Node.js</span>
               </li>
               <li>
-                <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#0A0A0A" d="M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"/></svg></span>
+                <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"/></svg></span>
                 <span data-i18n="stack.express">Express.js</span>
               </li>
               <li>
@@ -326,7 +316,7 @@
 
     <section class="section reveal" id="progetti" aria-labelledby="projects-title">
       <div class="shell">
-        <h2 id="projects-title" data-i18n="projects.title">Progetti Principali</h2>
+        <h2 id="projects-title" data-i18n="projects.title">Progetti principali</h2>
         <div class="project-grid">
           <article class="project-card project-card--lead">
             <p class="eyebrow" data-i18n="projects.team">In team</p>
@@ -459,9 +449,7 @@
               <p class="when" data-i18n="education.uni.date">2023 – In corso</p>
               <h3 data-i18n="education.uni.degree">Laurea Triennale in Informatica</h3>
               <p class="where" data-i18n="education.uni.org">Università del Piemonte Orientale, Vercelli</p>
-              <blockquote class="thesis">
-                <p data-i18n-html="education.uni.thesis">Tesi: <em>Evoluzione di una piattaforma gestionale enterprise: modernizzazione dell'interfaccia utente e ricerca semantica tramite RAG con LLM locale</em>.</p>
-              </blockquote>
+              <p class="thesis" data-i18n-html="education.uni.thesis">Tesi: <em>Evoluzione di una piattaforma gestionale enterprise: modernizzazione dell'interfaccia utente e ricerca semantica tramite RAG con LLM locale</em>.</p>
               <p data-i18n="education.uni.average">Media ponderata: 26,5/30.</p>
               <p data-i18n="education.uni.exams">Esami chiave: Prog. 1 (30L), DB (30), Paradigmi (30), Sistemi in Rete (30), Ing. Software (28).</p>
             </li>
@@ -476,39 +464,48 @@
         </section>
       </div>
     </div>
+    <section class="section reveal" id="contatti" aria-labelledby="contact-title">
+      <div class="shell">
+        <h2 id="contact-title" class="contact-title" data-i18n="contact.title">Mettiamoci in contatto!</h2>
+        <div class="contact-grid">
+          <article class="panel contact-card">
+            <p class="eyebrow" data-i18n="contact.emailLabel">Email</p>
+            <a class="contact-value" href="mailto:albitres2004@gmail.com" data-i18n="contact.email">albitres2004@gmail.com</a>
+            <button type="button" class="btn btn-ghost" id="copy-email" data-email="albitres2004@gmail.com">
+              <i class="bi bi-clipboard" aria-hidden="true"></i>
+              <span data-i18n="contact.copy">Copia email</span>
+            </button>
+          </article>
+          <article class="panel contact-card">
+            <p class="eyebrow">LinkedIn</p>
+            <a class="contact-value" href="https://www.linkedin.com/in/angie-albitres" target="_blank" rel="noopener noreferrer">
+              angie-albitres
+              <span class="visually-hidden" data-i18n="a11y.newTab"> (si apre in una nuova scheda)</span>
+            </a>
+          </article>
+          <article class="panel contact-card">
+            <p class="eyebrow">GitHub</p>
+            <a class="contact-value" href="https://github.com/angie-albi" target="_blank" rel="noopener noreferrer">
+              angie-albi
+              <span class="visually-hidden" data-i18n="a11y.newTab"> (si apre in una nuova scheda)</span>
+            </a>
+          </article>
+          <article class="panel contact-card">
+            <p class="eyebrow">CV</p>
+            <a class="contact-value" href="file/AngieMelissa_AlbitresFarro_CV_Junior.pdf" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.cv">Scarica CV</span>
+              <span class="visually-hidden" data-i18n="a11y.newTab"> (si apre in una nuova scheda)</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer" id="contatti" aria-labelledby="contact-title">
+  <footer class="site-footer">
     <div class="shell">
-      <h2 id="contact-title" class="contact-title" data-i18n="contact.title">Mettiamoci in contatto!</h2>
-      <div class="contact-grid">
-        <article class="panel contact-card">
-          <p class="eyebrow" data-i18n="contact.emailLabel">Email</p>
-          <a class="contact-value" href="mailto:albitres2004@gmail.com" data-i18n="contact.email">albitres2004@gmail.com</a>
-          <button type="button" class="btn btn-ghost" id="copy-email" data-email="albitres2004@gmail.com" aria-label="Copia l'indirizzo email" data-i18n-attr="aria-label:contact.copyLabel">
-            <i class="bi bi-clipboard" aria-hidden="true"></i>
-            <span data-i18n="contact.copy">Copia email</span>
-          </button>
-        </article>
-        <article class="panel contact-card">
-          <p class="eyebrow" data-i18n="contact.locationLabel">Località</p>
-          <p class="contact-value" data-i18n="contact.location">Saluggia, Vercelli</p>
-        </article>
-      </div>
-      <div class="footer-social">
-        <a class="icon-btn" href="mailto:albitres2004@gmail.com" aria-label="Email" data-i18n-attr="aria-label:a11y.email">
-          <i class="bi bi-envelope" aria-hidden="true"></i>
-        </a>
-        <a class="icon-btn" href="https://github.com/angie-albi" target="_blank" rel="noopener noreferrer" aria-label="GitHub (si apre in una nuova scheda)" data-i18n-attr="aria-label:a11y.github">
-          <i class="bi bi-github" aria-hidden="true"></i>
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/angie-albitres" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (si apre in una nuova scheda)" data-i18n-attr="aria-label:a11y.linkedin">
-          <i class="bi bi-linkedin" aria-hidden="true"></i>
-        </a>
-      </div>
       <p class="legal">
         <span data-i18n-html="footer.rights">&copy; <span id="current-year"></span> Angie Melissa Albitres Farro.</span>
-        <span data-i18n="footer.built">Realizzato con HTML, CSS &amp; Bootstrap.</span>
       </p>
     </div>
   </footer>
