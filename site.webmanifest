@@ -1,0 +1,25 @@
+{
+  "name": "Angie Melissa Albitres Farro",
+  "short_name": "AA",
+  "description": "Portfolio di Angie Melissa Albitres Farro, Junior Software Developer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F1EA",
+  "theme_color": "#0B395A",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

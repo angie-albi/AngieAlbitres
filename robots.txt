@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://angie-albi.github.io/AngieAlbitres/sitemap.xml

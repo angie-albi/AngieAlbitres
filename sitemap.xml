@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://angie-albi.github.io/AngieAlbitres/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://angie-albi.github.io/AngieAlbitres/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://angie-albi.github.io/AngieAlbitres/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://angie-albi.github.io/AngieAlbitres/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://angie-albi.github.io/AngieAlbitres/"/>
+  </url>
+</urlset>
