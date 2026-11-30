@@ -103,7 +103,7 @@
   .header-tools {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.2rem;
     margin-inline-start: auto;
   }
 
@@ -119,8 +119,8 @@
   .lang-switch a {
     display: grid;
     place-items: center;
-    min-width: 2.5rem;
-    min-height: 2.25rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     padding-inline: 0.35rem;
     border-radius: 999px;
     color: var(--aa-muted);
@@ -236,7 +236,7 @@
 
   .hero-name {
     margin: 0;
-    max-width: 12ch;
+    max-width: 11em;
     font-family: var(--aa-font-display);
     font-size: clamp(1.9rem, 4.2vw + 0.8rem, 5.4rem);
     font-weight: 700;
@@ -288,6 +288,11 @@
     align-items: center;
     gap: 0.6rem;
     margin-top: 1.15rem;
+  }
+
+  .hero-social {
+    display: inline-flex;
+    gap: 0.6rem;
   }
 
   .btn {
@@ -772,7 +777,8 @@
       align-items: start;
     }
 
-    .to-top {
+    .to-top,
+    .to-top.is-on {
       display: none;
     }
   }
@@ -837,6 +843,18 @@
 [data-bs-theme="dark"] .logo svg path[fill="#000000"],
 [data-bs-theme="dark"] .logo svg path[fill="#0A0A0A"] {
   fill: #f3ede4;
+}
+
+[data-bs-theme="dark"] .logo svg path[fill="#0B395A"],
+[data-bs-theme="dark"] .logo svg path[fill="#003B57"] {
+  fill: #9ec3dc;
+}
+
+.btn-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background-size: 1rem;
 }
 
 ::view-transition-old(root),
