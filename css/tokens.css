@@ -1,0 +1,74 @@
+/* Token di colore e tipografia.
+   Stanno fuori da @layer: le variabili --bs-* devono vincere su Bootstrap,
+   che arriva dal CDN senza layer. I componenti stanno in style.css. */
+
+:root,
+[data-bs-theme="light"] {
+  --aa-bg: #f6f1ea;
+  --aa-surface: #fffcf8;
+  --aa-ink: #1c1917;
+  --aa-muted: #57534e;
+  --aa-border: #e4dcd0;
+  --aa-accent: #0b395a;
+  --aa-accent-hover: #08283f;
+  --aa-on-accent: #f6f1ea;
+  --aa-secondary: #0f5c56;
+  --aa-chip: #f7f4ef;
+  --aa-terminal: #101418;
+  --aa-terminal-ink: #f3ede4;
+  --aa-prompt: #7dcec4;
+  --aa-header-h: 4.25rem;
+  --aa-font-display: "Bricolage Grotesque", sans-serif;
+  --aa-font-body: "Source Sans 3", sans-serif;
+  --aa-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --aa-radius: 1rem;
+  color-scheme: light;
+
+  --bs-body-bg: var(--aa-bg);
+  --bs-body-color: var(--aa-ink);
+  --bs-body-font-family: var(--aa-font-body);
+  --bs-emphasis-color: var(--aa-ink);
+  --bs-heading-color: var(--aa-ink);
+  --bs-secondary-color: var(--aa-muted);
+  --bs-tertiary-color: var(--aa-muted);
+  --bs-border-color: var(--aa-border);
+  --bs-secondary-bg: var(--aa-surface);
+  --bs-tertiary-bg: var(--aa-bg);
+  --bs-primary: #0b395a;
+  --bs-primary-rgb: 11, 57, 90;
+  --bs-link-color: #0b395a;
+  --bs-link-hover-color: #08283f;
+  --bs-link-color-rgb: 11, 57, 90;
+}
+
+[data-bs-theme="dark"] {
+  --aa-bg: #0e1216;
+  --aa-surface: #161c22;
+  --aa-ink: #f3ede4;
+  --aa-muted: #c4b8ae;
+  --aa-border: #2c3640;
+  --aa-accent: #9ec3dc;
+  --aa-accent-hover: #b7d4e8;
+  --aa-on-accent: #0b1220;
+  --aa-secondary: #7dcec4;
+  --aa-chip: #1c242c;
+  --aa-terminal: #0a0e12;
+  --aa-terminal-ink: #f3ede4;
+  --aa-prompt: #7dcec4;
+  color-scheme: dark;
+
+  --bs-body-bg: #0e1216;
+  --bs-body-color: #f3ede4;
+  --bs-emphasis-color: #f3ede4;
+  --bs-heading-color: #f3ede4;
+  --bs-secondary-color: #c4b8ae;
+  --bs-tertiary-color: #c4b8ae;
+  --bs-border-color: #2c3640;
+  --bs-secondary-bg: #161c22;
+  --bs-tertiary-bg: #12181d;
+  --bs-primary: #9ec3dc;
+  --bs-primary-rgb: 158, 195, 220;
+  --bs-link-color: #9ec3dc;
+  --bs-link-hover-color: #b7d4e8;
+  --bs-link-color-rgb: 158, 195, 220;
+}
