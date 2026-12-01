@@ -1,74 +1,132 @@
-/* Token di colore e tipografia.
-   Stanno fuori da @layer: le variabili --bs-* devono vincere su Bootstrap,
-   che arriva dal CDN senza layer. I componenti stanno in style.css. */
+/* ==========================================================================
+   TOKEN DI COLORE, TIPOGRAFIA E MISURE GLOBALI (css/tokens.css)
+   ==========================================================================
+   Qui definiamo tutte le "variabili CSS" (custom properties) usate nel sito.
+   Stanno fuori da @layer: le variabili --bs-* di Bootstrap devono sovrascrivere
+   quelle del CDN (che arriva senza @layer). Gli stili dei componenti veri e
+   propri si trovano invece in css/style.css.
+   ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. TEMA CHIARO (predefinito su :root e quando data-bs-theme="light")
+   -------------------------------------------------------------------------- */
 :root,
 [data-bs-theme="light"] {
-  --aa-bg: #f6f1ea;
-  --aa-surface: #fffcf8;
-  --aa-ink: #1c1917;
-  --aa-muted: #57534e;
-  --aa-border: #e4dcd0;
-  --aa-accent: #0b395a;
-  --aa-accent-hover: #08283f;
-  --aa-on-accent: #f6f1ea;
-  --aa-secondary: #0f5c56;
-  --aa-chip: #f7f4ef;
-  --aa-terminal: #101418;
-  --aa-terminal-ink: #f3ede4;
-  --aa-prompt: #7dcec4;
-  --aa-header-h: 4.25rem;
-  --aa-font-display: "Bricolage Grotesque", sans-serif;
-  --aa-font-body: "Source Sans 3", sans-serif;
-  --aa-font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --aa-radius: 1rem;
-  color-scheme: light;
+   /* --- Palette personalizzata del portfolio (--aa-*) --- */
+   --aa-bg: #f6f1ea;
+   /* Sfondo principale della pagina (beige caldo) */
+   --aa-surface: #fffcf8;
+   /* Sfondo di card, pannelli e pulsanti chiari */
+   --aa-ink: #1c1917;
+   /* Colore del testo principale (quasi nero caldo) */
+   --aa-muted: #57534e;
+   /* Colore per testi secondari, date e didascalie */
+   --aa-border: #e4dcd0;
+   /* Colore sottile per bordi e divisori */
+   --aa-accent: #0b395a;
+   /* Colore principale del brand (blu petrolio scuro) */
+   --aa-accent-hover: #08283f;
+   /* Variante più scura al passaggio del mouse */
+   --aa-on-accent: #f6f1ea;
+   /* Colore del testo sopra sfondi --aa-accent */
+   --aa-secondary: #0f5c56;
+   /* Colore secondario (verde ottanio) per badge e accenti */
+   --aa-chip: #f7f4ef;
+   /* Sfondo delle pillole/etichette delle tecnologie */
 
-  --bs-body-bg: var(--aa-bg);
-  --bs-body-color: var(--aa-ink);
-  --bs-body-font-family: var(--aa-font-body);
-  --bs-emphasis-color: var(--aa-ink);
-  --bs-heading-color: var(--aa-ink);
-  --bs-secondary-color: var(--aa-muted);
-  --bs-tertiary-color: var(--aa-muted);
-  --bs-border-color: var(--aa-border);
-  --bs-secondary-bg: var(--aa-surface);
-  --bs-tertiary-bg: var(--aa-bg);
-  --bs-primary: #0b395a;
-  --bs-primary-rgb: 11, 57, 90;
-  --bs-link-color: #0b395a;
-  --bs-link-hover-color: #08283f;
-  --bs-link-color-rgb: 11, 57, 90;
+   /* --- Colori della finta finestra terminale nella hero --- */
+   --aa-terminal: #101418;
+   /* Sfondo scuro stile console */
+   --aa-terminal-ink: #f3ede4;
+   /* Testo chiaro leggibile sul terminale */
+   --aa-prompt: #7dcec4;
+   /* Colore verde acqua per il prompt ($) e le chiavi */
+
+   /* --- Misure, font e raggi condivisi --- */
+   --aa-header-h: 4.25rem;
+   /* Altezza minima della barra di navigazione fissa */
+   --aa-font-display: "Bricolage Grotesque", sans-serif;
+   /* Font per titoli */
+   --aa-font-body: "Source Sans 3", sans-serif;
+   /* Font per testi lunghi */
+   --aa-font-mono: "JetBrains Mono", ui-monospace, monospace;
+   /* Font monospazio (badge, terminale, date) */
+   --aa-radius: 1rem;
+   /* Raggio di arrotondamento standard per card e pannelli */
+
+   /* Informa il browser che il tema attivo è chiaro (scrollbar, controlli nativi, ecc.) */
+   color-scheme: light;
+
+   /* --- Mappatura sulle variabili interne di Bootstrap 5 (--bs-*) ---
+     In questo modo anche i componenti Bootstrap (es. toast, offcanvas, btn-close)
+     ereditano automaticamente la palette e la tipografia del portfolio. */
+   --bs-body-bg: var(--aa-bg);
+   --bs-body-color: var(--aa-ink);
+   --bs-body-font-family: var(--aa-font-body);
+   --bs-emphasis-color: var(--aa-ink);
+   --bs-heading-color: var(--aa-ink);
+   --bs-secondary-color: var(--aa-muted);
+   --bs-tertiary-color: var(--aa-muted);
+   --bs-border-color: var(--aa-border);
+   --bs-secondary-bg: var(--aa-surface);
+   --bs-tertiary-bg: var(--aa-bg);
+   --bs-primary: #0b395a;
+   --bs-primary-rgb: 11, 57, 90;
+   /* Versione RGB usata da Bootstrap per trasparenze rgba() */
+   --bs-link-color: #0b395a;
+   --bs-link-hover-color: #08283f;
+   --bs-link-color-rgb: 11, 57, 90;
 }
 
+/* --------------------------------------------------------------------------
+   2. TEMA SCURO (attivato quando <html data-bs-theme="dark">)
+   --------------------------------------------------------------------------
+   Vengono ridefinite le stesse variabili con colori ad alto contrasto su fondo
+   scuro. Font e misure (es. --aa-header-h, --aa-radius) restano ereditati da :root.
+   -------------------------------------------------------------------------- */
 [data-bs-theme="dark"] {
-  --aa-bg: #0e1216;
-  --aa-surface: #161c22;
-  --aa-ink: #f3ede4;
-  --aa-muted: #c4b8ae;
-  --aa-border: #2c3640;
-  --aa-accent: #9ec3dc;
-  --aa-accent-hover: #b7d4e8;
-  --aa-on-accent: #0b1220;
-  --aa-secondary: #7dcec4;
-  --aa-chip: #1c242c;
-  --aa-terminal: #0a0e12;
-  --aa-terminal-ink: #f3ede4;
-  --aa-prompt: #7dcec4;
-  color-scheme: dark;
+   /* --- Palette personalizzata in versione dark --- */
+   --aa-bg: #0e1216;
+   /* Sfondo principale blu-antracite molto scuro */
+   --aa-surface: #161c22;
+   /* Superficie leggermente più chiara per card e pannelli */
+   --aa-ink: #f3ede4;
+   /* Testo principale panna chiaro */
+   --aa-muted: #c4b8ae;
+   /* Testo secondario grigio-caldo */
+   --aa-border: #2c3640;
+   /* Bordi discreti su sfondo scuro */
+   --aa-accent: #9ec3dc;
+   /* Blu cielo desaturato per mantenere buon contrasto */
+   --aa-accent-hover: #b7d4e8;
+   /* Variante più luminosa al passaggio del mouse */
+   --aa-on-accent: #0b1220;
+   /* Testo scuro leggibile sopra bottoni azzurri */
+   --aa-secondary: #7dcec4;
+   /* Verde acqua luminoso */
+   --aa-chip: #1c242c;
+   /* Sfondo delle pillole tech in modalità scura */
+   --aa-terminal: #0a0e12;
+   /* Terminale ancora più scuro per staccare dalla pagina */
+   --aa-terminal-ink: #f3ede4;
+   --aa-prompt: #7dcec4;
 
-  --bs-body-bg: var(--aa-bg);
-  --bs-body-color: var(--aa-ink);
-  --bs-emphasis-color: var(--aa-ink);
-  --bs-heading-color: var(--aa-ink);
-  --bs-secondary-color: var(--aa-muted);
-  --bs-tertiary-color: var(--aa-muted);
-  --bs-border-color: var(--aa-border);
-  --bs-secondary-bg: var(--aa-surface);
-  --bs-tertiary-bg: #12181d;
-  --bs-primary: var(--aa-accent);
-  --bs-primary-rgb: 158, 195, 220;
-  --bs-link-color: var(--aa-accent);
-  --bs-link-hover-color: var(--aa-accent-hover);
-  --bs-link-color-rgb: 158, 195, 220;
+   /* Informa il browser che il tema attivo è scuro */
+   color-scheme: dark;
+
+   /* --- Aggiornamento delle variabili Bootstrap per il tema scuro --- */
+   --bs-body-bg: var(--aa-bg);
+   --bs-body-color: var(--aa-ink);
+   --bs-emphasis-color: var(--aa-ink);
+   --bs-heading-color: var(--aa-ink);
+   --bs-secondary-color: var(--aa-muted);
+   --bs-tertiary-color: var(--aa-muted);
+   --bs-border-color: var(--aa-border);
+   --bs-secondary-bg: var(--aa-surface);
+   --bs-tertiary-bg: #12181d;
+   --bs-primary: var(--aa-accent);
+   --bs-primary-rgb: 158, 195, 220;
+   --bs-link-color: var(--aa-accent);
+   --bs-link-hover-color: var(--aa-accent-hover);
+   --bs-link-color-rgb: 158, 195, 220;
 }

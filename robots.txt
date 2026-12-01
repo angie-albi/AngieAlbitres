@@ -1,4 +1,9 @@
+# File di istruzioni per i crawler dei motori di ricerca (bot di indicizzazione).
+
+# Regola valida per tutti i bot (* = qualsiasi User-agent)
 User-agent: *
+# Consente l'indicizzazione di tutto il sito a partire dalla radice "/"
 Allow: /
 
+# Indica ai motori di ricerca dove trovare la mappa completa degli URL
 Sitemap: https://angie-albi.github.io/AngieAlbitres/sitemap.xml

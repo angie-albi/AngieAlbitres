@@ -1,11 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!--
+    Sorgente vettoriale dell'immagine Open Graph (1200x630 px),
+    usata per generare og.png (l'anteprima mostrata su LinkedIn, WhatsApp, X, ecc.).
+  -->
+  <!-- Sfondo caldo chiaro coerente con il tema del sito -->
   <rect width="1200" height="630" fill="#F6F1EA"/>
+  <!-- Banda verticale decorativa blu sul bordo sinistro -->
   <rect x="0" y="0" width="16" height="630" fill="#0B395A"/>
-  <text x="88" y="250" fill="#0B395A" font-family="Segoe UI, sans-serif" font-size="72" font-weight="700">Angie Melissa</text>
-  <text x="88" y="330" fill="#0B395A" font-family="Segoe UI, sans-serif" font-size="72" font-weight="700">Albitres Farro</text>
+
+  <!-- Nome completo su due righe -->
+
+  <!-- Nome completo su due righe -->
+  <text x="88" y="250" fill="#0B395A" font-family="Segoe UI, sans-serif" font-size="72" font-weight="700">Angie </text>
+  <text x="88" y="330" fill="#0B395A" font-family="Segoe UI, sans-serif" font-size="72" font-weight="700">Albitres </text>
+
+  <!-- Ruolo professionale e riepilogo competenze -->
+
+  <!-- Ruolo professionale e riepilogo competenze -->
   <text x="88" y="400" fill="#1C1917" font-family="Segoe UI, sans-serif" font-size="32">Junior Software Developer</text>
   <text x="88" y="470" fill="#0F5C56" font-family="Consolas, monospace" font-size="24">Java, SQL, PHP/Laravel  ·  disponibile subito</text>
+
+  <!-- URL del portfolio in basso -->
   <text x="88" y="560" fill="#57534E" font-family="Consolas, monospace" font-size="22">angie-albi.github.io/AngieAlbitres</text>
+
+  <!-- Badge con il monogramma "AA" nell'angolo in alto a destra -->
   <rect x="1016" y="64" width="96" height="96" rx="20" fill="#0B395A"/>
   <text x="1064" y="126" text-anchor="middle" fill="#F6F1EA" font-family="Segoe UI, sans-serif" font-size="36" font-weight="700">AA</text>
 </svg>

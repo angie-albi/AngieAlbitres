@@ -1,27 +1,90 @@
 <!DOCTYPE html>
+<!--
+  Pagina di errore 404 personalizzata (404.html).
+  Viene mostrata automaticamente da GitHub Pages quando un utente visita
+  un indirizzo inesistente. È autonoma (CSS e JS inline) così funziona
+  anche senza caricare fogli di stile o script esterni.
+-->
 <html lang="it">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pagina non trovata | Angie Melissa Albitres Farro</title>
+  <title>Pagina non trovata</title>
+  <!-- Evita che i motori di ricerca indicizzino la pagina di errore 404 -->
   <meta name="robots" content="noindex">
   <link rel="icon" id="icon" href="img/favicon.svg" type="image/svg+xml">
   <style>
-    :root { color-scheme: light; }
+    /* Stili minimi autonomi coerenti con il tema chiaro del portfolio */
+    :root {
+      color-scheme: light;
+    }
+
     body {
+      position: relative;
+      isolation: isolate; /* Isola lo pseudo-elemento ::before dietro al contenuto */
+      box-sizing: border-box; /* Evita che il padding verticale aggiunga scrollbar oltre 100dvh */
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
+      /* Altezza dinamica per evitare tagli su browser mobile */
       display: grid;
       place-items: center;
+      /* Centra il blocco di errore al centro dello schermo */
       padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-      background: #f6f1ea;
+      /* Sfondo chiaro con le stesse sfumature radiali della sezione hero */
+      background-color: #f6f1ea;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 100% -10%, color-mix(in srgb, #0b395a 16%, transparent), transparent 60%),
+        radial-gradient(ellipse 45% 40% at 0% 100%, color-mix(in srgb, #0f5c56 14%, transparent), transparent 55%);
       color: #1c1917;
       font-family: "Segoe UI", sans-serif;
     }
-    main { max-width: 36rem; }
-    p { margin: 0; font-family: ui-monospace, Consolas, monospace; color: #0f5c56; letter-spacing: 0.06em; }
-    h1 { margin: 0.4rem 0 0.6rem; font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -0.04em; line-height: 0.95; color: #0b395a; }
+
+    /* Griglia a quadretti decorativa identica a .hero::before, sfumata verso il basso */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        linear-gradient(color-mix(in srgb, #e4dcd0 80%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, #e4dcd0 80%, transparent) 1px, transparent 1px);
+      background-size: 3rem 3rem;
+      mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+    }
+
+    main {
+      /* Larghezza ampia per non spezzare il titolo su una sola riga su desktop/tablet */
+      max-width: 56rem;
+      /* Dispone e centra orizzontalmente tutti i contenuti in colonna */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Codice di stato 404 in font monospazio */
+    p {
+      margin: 0;
+      font-family: ui-monospace, Consolas, monospace;
+      color: #0f5c56;
+      letter-spacing: 0.06em;
+    }
+
+    h1 {
+      margin: 0.4rem 0 0.6rem;
+      /* Dimensione fluida proporzionata al viewport così la frase non si spezza */
+      font-size: clamp(1.5rem, 4.2vw, 3.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      text-wrap: balance;
+      color: #0b395a;
+    }
+
+    /* Pulsante di ritorno al portfolio (altezza minima 44px per comodità al tocco) */
     a {
       display: inline-flex;
       align-items: center;
@@ -34,22 +97,32 @@
       border-radius: 0.7rem;
       font-weight: 650;
     }
-    a:focus-visible { outline: 2px solid #0b395a; outline-offset: 3px; }
+
+    /* Bordo visibile per chi naviga da tastiera */
+    a:focus-visible {
+      outline: 2px solid #0b395a;
+      outline-offset: 3px;
+    }
   </style>
 </head>
+
 <body>
   <main>
-    <p>404</p>
-    <h1>Questa pagina non c'è.</h1>
-    <p style="letter-spacing:0;color:#57534e;font-family:Segoe UI,sans-serif">Il link non corrisponde a nessuna sezione del portfolio.</p>
+    <p>Error 404</p>
+    <h1>Questa pagina non esiste</h1>
+    <p style="letter-spacing:0;color:#57534e;font-family:Segoe UI,sans-serif">Il link non corrisponde a nessuna sezione
+      del portfolio</p>
     <a id="home" href="index.html">Torna al portfolio</a>
   </main>
   <script>
-    /* Su GitHub Pages la 404 può aprirsi sotto un percorso spezzato:
-       i link relativi vanno ancorati alla cartella del progetto. */
+    /* Su GitHub Pages la 404 può aprirsi sotto un percorso spezzato
+       (es. /AngieAlbitres/cartella/inesistente): in quel caso i link relativi
+       punterebbero alla sottocartella sbagliata, quindi li ancoriamo alla radice
+       del progetto "/AngieAlbitres/". */
     (function () {
       var marker = "/AngieAlbitres/";
       var path = window.location.pathname;
+      // Se il sito è aperto in locale o fuori da GitHub Pages, lascia i link relativi intatti
       if (path.indexOf(marker) === -1) {
         return;
       }
@@ -59,4 +132,5 @@
     })();
   </script>
 </body>
+
 </html>

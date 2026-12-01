@@ -1,13 +1,25 @@
-/* Layout e componenti.
-   Bootstrap arriva dal CDN senza layer: una regola in @layer perderebbe
-   sempre contro .btn e .nav-link. I componenti stanno quindi fuori dai
-   layer. @layer motion isola solo il reveal, che non combatte il CDN. */
+/* ==========================================================================
+   FOGLIO DI STILE PRINCIPALE: LAYOUT E COMPONENTI (css/style.css)
+   ==========================================================================
+   Nota sull'ordine di priorità CSS:
+   Bootstrap arriva dal CDN senza @layer: una regola messa dentro @layer
+   perderebbe sempre contro classi come .btn e .nav-link. Per questo motivo
+   tutti i componenti stanno fuori dai layer, mentre @layer motion isola
+   solo l'animazione .reveal (che non entra in conflitto con Bootstrap).
+   ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. ACCESSIBILITÀ E CONTENITORE CENTRATO
+   -------------------------------------------------------------------------- */
+
+/* Evidenzia in modo netto l'elemento selezionato da tastiera (Tab) */
 :focus-visible {
   outline: 2px solid var(--aa-accent);
   outline-offset: 3px;
 }
 
+/* Link nascosto in cima alla pagina: appare solo quando riceve il focus
+   da tastiera, così chi usa screen reader o Tab può saltare il menu. */
 .skip-link {
   position: absolute;
   inset-inline-start: 0.75rem;
@@ -23,14 +35,22 @@
 
 .skip-link:focus {
   transform: none;
+  /* Riporta il link visibile in posizione */
 }
 
+/* Contenitore centrato riutilizzabile: limita la larghezza a 72rem (~1152px)
+   e rispetta le "safe area" laterali (es. notch/bordi curvi sugli smartphone). */
 .shell {
   width: min(72rem, 100%);
   margin-inline: auto;
   padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
 }
 
+/* --------------------------------------------------------------------------
+   2. HEADER FISSO, NAVIGAZIONE E STRUMENTI (lingua, tema, menu mobile)
+   -------------------------------------------------------------------------- */
+
+/* Barra superiore "sticky": resta ancorata in alto mentre si scorre la pagina */
 .site-header {
   position: sticky;
   top: 0;
@@ -39,8 +59,9 @@
   border-bottom: 1px solid var(--aa-border);
 }
 
-/* Il blur sta sul pseudo-elemento: un backdrop-filter sul header
-   creerebbe un contenitore per l'offcanvas e lo staccherebbe dal viewport. */
+/* Lo sfondo semitrasparente con effetto vetro (blur) sta sul pseudo-elemento ::before:
+   mettere backdrop-filter direttamente su .site-header creerebbe un nuovo
+   "containing block" per i figli position:fixed, staccando l'offcanvas dal viewport. */
 .site-header::before {
   content: "";
   position: absolute;
@@ -50,6 +71,7 @@
   backdrop-filter: blur(10px);
 }
 
+/* Riga interna dell'header con logo, link e pulsanti allineati orizzontalmente */
 .header-bar {
   display: flex;
   align-items: center;
@@ -57,6 +79,8 @@
   min-height: var(--aa-header-h);
 }
 
+/* Monogramma "AA" cliccabile per tornare all'inizio della pagina.
+   Dimensione minima 44x44px (2.75rem) per un tocco comodo su mobile. */
 .brand {
   display: grid;
   place-items: center;
@@ -77,6 +101,7 @@
   color: var(--aa-on-accent);
 }
 
+/* Lista verticale dei link nel menu laterale (su desktop diventerà orizzontale) */
 .nav-links {
   display: flex;
   flex-direction: column;
@@ -101,6 +126,7 @@
   color: var(--aa-accent);
 }
 
+/* Gruppo di destra nell'header: selettore lingua, toggle tema e bottone menu */
 .header-tools {
   display: flex;
   align-items: center;
@@ -108,6 +134,7 @@
   margin-inline-start: auto;
 }
 
+/* Selettore a pillola per le lingue IT / ES / EN */
 .lang-switch {
   display: flex;
   align-items: center;
@@ -132,11 +159,13 @@
   text-decoration: none;
 }
 
+/* Evidenzia la lingua attualmente selezionata (gestita via aria-current="true") */
 .lang-switch a[aria-current="true"] {
   background: var(--aa-accent);
   color: var(--aa-on-accent);
 }
 
+/* Pulsante quadrato con icona (usato per tema, menu mobile e link social) */
 .icon-btn {
   position: relative;
   display: inline-grid;
@@ -155,6 +184,7 @@
   color: var(--aa-accent);
 }
 
+/* Piccola freccia nell'angolo in alto a destra per segnalare i link esterni (_blank) */
 .icon-btn[target="_blank"]::after {
   content: "";
   position: absolute;
@@ -166,15 +196,28 @@
   border-inline-end: 1.5px solid currentColor;
 }
 
-.icon-sun { display: none; }
+/* Mostra l'icona della luna in tema chiaro e quella del sole in tema scuro */
+.icon-sun {
+  display: none;
+}
 
-[data-bs-theme="dark"] .icon-moon { display: none; }
-[data-bs-theme="dark"] .icon-sun { display: inline; }
+[data-bs-theme="dark"] .icon-moon {
+  display: none;
+}
 
+[data-bs-theme="dark"] .icon-sun {
+  display: inline;
+}
+
+/* Colori del pannello laterale (offcanvas) aperto su dispositivi mobili */
 .offcanvas {
   background: var(--aa-bg);
   color: var(--aa-ink);
 }
+
+/* --------------------------------------------------------------------------
+   3. SEZIONE HERO (prima schermata di presentazione)
+   -------------------------------------------------------------------------- */
 
 .hero {
   position: relative;
@@ -185,6 +228,7 @@
     radial-gradient(ellipse 45% 40% at 0% 100%, color-mix(in srgb, var(--aa-secondary) 14%, transparent), transparent 55%);
 }
 
+/* Griglia sottile decorativa sullo sfondo della hero, sfumata verso il basso con mask-image */
 .hero::before {
   content: "";
   position: absolute;
@@ -199,12 +243,14 @@
   mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
 }
 
+/* Griglia della hero: colonna singola su mobile, 2 colonne su desktop (vedi @media 992px) */
 .hero-grid {
   display: grid;
   gap: clamp(1.25rem, 3vw, 2.5rem);
   align-items: end;
 }
 
+/* Occhiello iniziale ("Ciao!") in carattere monospazio maiuscolo */
 .kicker {
   margin: 0 0 0.35rem;
   color: var(--aa-secondary);
@@ -214,6 +260,7 @@
   text-transform: uppercase;
 }
 
+/* Nome grande nella hero: dimensione fluida con clamp() per adattarsi a ogni schermo */
 .hero-name {
   margin: 0;
   max-width: 11em;
@@ -247,6 +294,7 @@
   font-size: 1.05rem;
 }
 
+/* Badge stato "Disponibile subito" con pallino animato */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -271,6 +319,7 @@
   animation: pulse 2.4s ease-out infinite;
 }
 
+/* Contenitore dei pulsanti principali (Scarica CV, Contattami, social) */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -284,6 +333,7 @@
   gap: 0.6rem;
 }
 
+/* Stile base dei pulsanti (usato insieme a .btn-accent o .btn-ghost) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -297,6 +347,7 @@
   line-height: 1.1;
 }
 
+/* Bottone pieno con il colore principale (es. Scarica CV) */
 .btn-accent {
   background: var(--aa-accent);
   border: 1px solid var(--aa-accent);
@@ -309,6 +360,7 @@
   color: var(--aa-on-accent);
 }
 
+/* Bottone secondario con bordo sottile (es. Contattami, Copia email) */
 .btn-ghost {
   background: var(--aa-surface);
   border: 1px solid var(--aa-border);
@@ -320,6 +372,7 @@
   color: var(--aa-accent);
 }
 
+/* --- Scheda stile terminale nella hero (riepilogo rapido) --- */
 .terminal {
   background: var(--aa-terminal);
   color: var(--aa-terminal-ink);
@@ -331,6 +384,7 @@
   line-height: 1.45;
 }
 
+/* I tre pallini decorativi in alto a sinistra della finestra terminale */
 .terminal-bar {
   display: flex;
   gap: 0.35rem;
@@ -344,9 +398,17 @@
   background: #3a4450;
 }
 
-.terminal-bar span:first-child { background: #c46b5a; }
-.terminal-bar span:nth-child(2) { background: #d2a85a; }
-.terminal-bar span:nth-child(3) { background: var(--aa-prompt); }
+.terminal-bar span:first-child {
+  background: #c46b5a;
+}
+
+.terminal-bar span:nth-child(2) {
+  background: #d2a85a;
+}
+
+.terminal-bar span:nth-child(3) {
+  background: var(--aa-prompt);
+}
 
 .terminal-cmd {
   margin: 0 0 0.65rem;
@@ -356,6 +418,7 @@
   color: var(--aa-prompt);
 }
 
+/* Lista chiave-valore (<dl>) dentro il terminale */
 .terminal-list {
   display: grid;
   gap: 0.35rem;
@@ -378,6 +441,11 @@
   margin: 0;
 }
 
+/* --------------------------------------------------------------------------
+   4. SEZIONI GENERICHE, TESTO "CHI SONO" E PANNELLI TECH STACK (BENTO)
+   -------------------------------------------------------------------------- */
+
+/* Spaziatura verticale proporzionale allo schermo per tutte le sezioni */
 .section {
   padding-block: clamp(2.5rem, 5vw, 5rem);
 }
@@ -391,6 +459,7 @@
   letter-spacing: -0.03em;
 }
 
+/* Colonna di testo leggibile (larghezza massima 46rem per non stancare l'occhio) */
 .prose {
   max-width: 46rem;
 }
@@ -407,11 +476,13 @@
   font-weight: 600;
 }
 
+/* Griglia a pannelli ("bento grid") per le categorie dello stack tecnologico */
 .bento {
   display: grid;
   gap: 0.85rem;
 }
 
+/* Aspetto comune per pannelli dello stack, card contatti e card progetti */
 .panel,
 .project-card {
   background: var(--aa-surface);
@@ -430,6 +501,7 @@
   font-weight: 600;
 }
 
+/* Rimozione dei pallini e dei margini di default dalle liste semantiche <ul>/<ol> */
 .tech-list,
 .chips,
 .timeline {
@@ -438,6 +510,7 @@
   padding: 0;
 }
 
+/* Elenco flessibile di badge tecnologici nel Tech Stack */
 .tech-list {
   display: flex;
   flex-wrap: wrap;
@@ -457,6 +530,7 @@
   font-size: 0.78rem;
 }
 
+/* Contenitore a dimensione fissa per il logo SVG di ciascuna tecnologia */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -471,16 +545,23 @@
   display: block;
 }
 
+/* Sfondo scuro dedicato al logo JavaScript (giallo acceso) per mantenerlo leggibile */
 .logo--dark {
   background: #1c1917;
   border-radius: 0.25rem;
 }
+
+/* --------------------------------------------------------------------------
+   5. GRIGLIA E CARD DEI PROGETTI
+   -------------------------------------------------------------------------- */
 
 .project-grid {
   display: grid;
   gap: 0.85rem;
 }
 
+/* Ogni card è un "container" CSS (vedi @container più sotto per il titolo)
+   ed è cliccabile per intero grazie allo pseudo-elemento sul link <a>. */
 .project-card {
   container-type: inline-size;
   position: relative;
@@ -491,11 +572,15 @@
   transition: border-color 0.15s ease;
 }
 
+/* Evidenzia il bordo della card (progetti e contatti) al passaggio del mouse o al focus */
 .project-card:hover,
-.project-card:has(a:focus-visible) {
+.project-card:has(a:focus-visible),
+.contact-card:hover,
+.contact-card:has(a:focus-visible) {
   border-color: var(--aa-accent);
 }
 
+/* Etichetta superiore ("In team" / "In autonomia" / nome canale nei contatti) */
 .eyebrow {
   margin: 0;
   color: var(--aa-secondary);
@@ -519,12 +604,16 @@
   text-decoration: none;
 }
 
-.project-card h3 a::after {
+/* Tecnica "stretched link": espande l'area cliccabile del link
+   a tutta la superficie della card (progetti e contatti) senza avvolgerla in un <a>. */
+.project-card h3 a::after,
+a.contact-value::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
+/* Etichette delle tecnologie usate nel progetto */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -546,6 +635,7 @@
   line-height: 1.5;
 }
 
+/* Invito "Vedi su GitHub" allineato sempre sul fondo della card (margin-top: auto) */
 .card-go {
   margin-top: auto;
   color: var(--aa-accent);
@@ -553,15 +643,21 @@
   font-size: 0.75rem;
 }
 
+/* --------------------------------------------------------------------------
+   6. TIMELINE DI ESPERIENZA E FORMAZIONE
+   -------------------------------------------------------------------------- */
+
 .path-wrap {
   padding-bottom: clamp(2.5rem, 5vw, 5rem);
 }
 
+/* Su mobile Esperienza e Formazione sono impilate; su desktop affiancate */
 .path-grid {
   display: grid;
   gap: clamp(2rem, 4vw, 3.5rem);
 }
 
+/* Linea verticale a sinistra di ogni voce della timeline */
 .timeline li {
   position: relative;
   padding-inline-start: 1.35rem;
@@ -573,6 +669,7 @@
   padding-bottom: 0;
 }
 
+/* Pallino decorativo posizionato esattamente sopra la linea verticale */
 .timeline li::before {
   content: "";
   position: absolute;
@@ -608,6 +705,7 @@
   line-height: 1.5;
 }
 
+/* Riquadro evidenziato per il titolo della tesi di laurea */
 .thesis {
   margin: 0.4rem 0 0.55rem;
   padding: 0.75rem 0.85rem;
@@ -616,6 +714,10 @@
   border-radius: 0 0.6rem 0.6rem 0;
 }
 
+/* --------------------------------------------------------------------------
+   7. CONTATTI, FOOTER, PULSANTE "TORNA SU" E TOAST DI CONFERMA
+   -------------------------------------------------------------------------- */
+
 .site-footer {
   padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--aa-border);
@@ -623,7 +725,6 @@
 
 .contact-title {
   margin: 0 0 1.25rem;
-  max-width: 14ch;
   font-family: var(--aa-font-display);
   font-size: clamp(2rem, 3vw + 1rem, 3.4rem);
   font-weight: 600;
@@ -631,20 +732,26 @@
   line-height: 1.02;
 }
 
-#contatti {
-  min-height: calc(100dvh - 4.5rem);
-}
-
 .contact-grid {
   display: grid;
   gap: 0.85rem;
 }
 
+/* position: relative permette allo stretched link a.contact-value::after
+   di rendere cliccabile l'intera card invece del solo testo. */
 .contact-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.45rem;
+  transition: border-color 0.15s ease;
+}
+
+/* Mantiene il bottone "Copia email" sopra l'overlay cliccabile della card */
+.contact-card .btn {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-value {
@@ -657,7 +764,8 @@
   overflow-wrap: anywhere;
 }
 
-a.contact-value:hover {
+/* Colora il valore del contatto quando si passa il mouse su qualsiasi punto della card */
+.contact-card:hover a.contact-value {
   color: var(--aa-accent);
 }
 
@@ -667,10 +775,11 @@ a.contact-value:hover {
   font-size: 0.92rem;
 }
 
-.legal span + span::before {
+.legal span+span::before {
   content: " ";
 }
 
+/* Pulsante flottante "Torna su" visibile solo su mobile dopo aver scorso la pagina */
 .to-top {
   position: fixed;
   inset-inline-end: max(0.8rem, env(safe-area-inset-right));
@@ -687,10 +796,12 @@ a.contact-value:hover {
   text-decoration: none;
 }
 
+/* Classe .is-on aggiunta/rimossa da js/script.js allo scroll */
 .to-top.is-on {
   display: grid;
 }
 
+/* Contenitore centrato in basso per le notifiche toast (es. "Email copiata") */
 .toast-container {
   position: fixed;
   inset-inline: 0;
@@ -699,6 +810,7 @@ a.contact-value:hover {
   display: flex;
   justify-content: center;
   pointer-events: none;
+  /* Lascia cliccare gli elementi sottostanti intorno al toast */
 }
 
 .toast {
@@ -710,12 +822,19 @@ a.contact-value:hover {
 }
 
 
+/* --------------------------------------------------------------------------
+   8. QUERY RESPONSIVE (CONTAINER QUERIES E MEDIA QUERIES)
+   -------------------------------------------------------------------------- */
+
+/* Container query: quando una singola card progetto è larga almeno 28rem,
+   il suo titolo cresce indipendentemente dalla larghezza dell'intera pagina. */
 @container (min-width: 28rem) {
   .project-card h3 {
     font-size: 1.5rem;
   }
 }
 
+/* Tablet piccoli / smartphone orizzontali (>= 720px): progetti e contatti su 2 colonne */
 @media (min-width: 720px) {
   .project-grid {
     grid-template-columns: 1fr 1fr;
@@ -726,6 +845,8 @@ a.contact-value:hover {
   }
 }
 
+/* Tablet grandi (>= 900px): la bento grid dello stack passa a 2 colonne,
+   con il primo pannello ("Linguaggi") esteso su tutta la larghezza (.bento-wide). */
 @media (min-width: 900px) {
   .bento {
     grid-template-columns: 1fr 1fr;
@@ -736,11 +857,15 @@ a.contact-value:hover {
   }
 }
 
+/* Desktop (>= 992px): trasforma il menu offcanvas mobile in una navbar orizzontale */
 @media (min-width: 992px) {
+
+  /* Nasconde il pulsante hamburger */
   .nav-toggle {
     display: none;
   }
 
+  /* Resetta il posizionamento fixed dell'offcanvas Bootstrap per mostrarlo in riga */
   #mobile-menu.offcanvas {
     position: static;
     visibility: visible;
@@ -753,6 +878,7 @@ a.contact-value:hover {
     z-index: auto;
   }
 
+  /* Nasconde l'intestazione "Menu" + "X" usata solo su mobile */
   #mobile-menu .offcanvas-header {
     display: none;
   }
@@ -776,10 +902,12 @@ a.contact-value:hover {
     color: var(--aa-ink);
   }
 
+  /* Sottolineatura della voce attiva gestita da Bootstrap ScrollSpy */
   #mobile-menu .nav-link.active {
     box-shadow: inset 0 -2px 0 var(--aa-accent);
   }
 
+  /* Hero a due colonne: testo principale a sinistra, terminale a destra */
   .hero-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
     align-items: center;
@@ -787,35 +915,43 @@ a.contact-value:hover {
     min-height: calc(100svh - var(--aa-header-h));
   }
 
+  /* Esperienza e Formazione affiancate su 2 colonne */
   .path-grid {
     grid-template-columns: 1fr 1fr;
     align-items: start;
   }
 
+  /* Su desktop il pulsante flottante "Torna su" non serve */
   .to-top,
   .to-top.is-on {
     display: none;
   }
 }
 
+/* Schermi larghi (>= 1100px): griglia progetti asimmetrica a 6 colonne:
+   - i 2 progetti principali (--lead) occupano 3 colonne ciascuno (metà riga)
+   - gli altri 3 progetti occupano 2 colonne ciascuno (un terzo di riga) */
 @media (min-width: 1100px) {
   .project-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .project-grid > .project-card {
+  .project-grid>.project-card {
     grid-column: span 2;
   }
 
-    .project-grid > .project-card--lead {
-      grid-column: span 3;
-    }
-
-    .contact-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+  .project-grid>.project-card--lead {
+    grid-column: span 3;
   }
 
+  /* Le 4 card dei contatti su un'unica riga: la card Email (prima colonna) è
+     più larga delle altre così l'indirizzo resta su una sola riga senza tagli */
+  .contact-grid {
+    grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Solo mobile/tablet (< 992px): la hero occupa almeno l'intera altezza utile */
 @media (max-width: 991.98px) {
   .hero {
     min-height: calc(100vh - var(--aa-header-h));
@@ -827,7 +963,9 @@ a.contact-value:hover {
   }
 }
 
+/* Schermi molto bassi in orizzontale (es. smartphone ruotato): evita spazi vuoti eccessivi */
 @media (max-height: 520px) and (orientation: landscape) {
+
   .hero,
   .hero-grid {
     min-height: 0;
@@ -838,6 +976,12 @@ a.contact-value:hover {
   }
 }
 
+/* --------------------------------------------------------------------------
+   9. ANIMAZIONI, TRANSIZIONI E ACCESSIBILITÀ DEL MOVIMENTO
+   -------------------------------------------------------------------------- */
+
+/* Stato iniziale e finale delle sezioni con ingresso progressivo (.reveal).
+   Isolato in @layer motion per mantenere bassa specificità. */
 @layer motion {
   .reveal {
     opacity: 0;
@@ -845,13 +989,14 @@ a.contact-value:hover {
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
 
+  /* Classe aggiunta da IntersectionObserver in js/script.js quando l'elemento entra a schermo */
   .reveal.is-in {
     opacity: 1;
     transform: none;
   }
 }
 
-/* Override Bootstrap: fuori dal layer. */
+/* Override Bootstrap: fuori dal layer per garantire il bordo di focus accessibile. */
 .btn:focus-visible,
 .icon-btn:focus-visible,
 .nav-link:focus-visible {
@@ -859,11 +1004,13 @@ a.contact-value:hover {
   outline-offset: 3px;
 }
 
+/* Nel tema scuro i loghi SVG di SQL e SQLite (scuri di default) vengono schiariti */
 [data-bs-theme="dark"] .logo svg path[fill="#0B395A"],
 [data-bs-theme="dark"] .logo svg path[fill="#003B57"] {
   fill: #9ec3dc;
 }
 
+/* Ingrandisce l'area cliccabile del bottone di chiusura "X" nel menu mobile */
 .btn-close {
   width: 2.75rem;
   height: 2.75rem;
@@ -871,16 +1018,24 @@ a.contact-value:hover {
   background-size: 1rem;
 }
 
+/* Durata della dissolvenza incrociata (View Transitions API) al cambio tema */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.28s;
 }
 
+/* Animazione del pallino verde "Disponibile subito" nella hero */
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--aa-secondary) 50%, transparent); }
-  100% { box-shadow: 0 0 0 0.55rem transparent; }
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--aa-secondary) 50%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0.55rem transparent;
+  }
 }
 
+/* Rispetta la preferenza di sistema "Riduci movimento" disattivando animazioni e transizioni */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -894,6 +1049,7 @@ a.contact-value:hover {
     transition-duration: 0.01ms !important;
   }
 
+  /* Mostra subito le sezioni senza attendere lo scroll */
   .reveal {
     opacity: 1;
     transform: none;
@@ -905,14 +1061,21 @@ a.contact-value:hover {
   }
 }
 
+/* --------------------------------------------------------------------------
+   10. REGOLE DI BASE DEL DOCUMENTO (HTML, BODY, MEDIA, SELEZIONE)
+   -------------------------------------------------------------------------- */
+
 html {
   scroll-behavior: smooth;
+  /* Scorrimento fluido quando si clicca un link #ancora */
+  /* Lascia spazio sopra la sezione raggiunta così non finisce sotto l'header sticky */
   scroll-padding-top: calc(var(--aa-header-h) + env(safe-area-inset-top));
 }
 
 body {
   margin: 0;
   overflow-x: clip;
+  /* Evita scrollbar orizzontali accidentali senza rompere position:sticky */
   background: var(--aa-bg);
   color: var(--aa-ink);
   font-family: var(--aa-font-body);
@@ -925,6 +1088,7 @@ svg {
   max-width: 100%;
 }
 
+/* Colore personalizzato quando l'utente seleziona il testo col mouse */
 ::selection {
   background: color-mix(in srgb, var(--aa-accent) 28%, transparent);
 }

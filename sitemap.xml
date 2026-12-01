@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<!--
+  Mappa del sito (Sitemap XML) per i motori di ricerca (es. Google, Bing).
+  Indica l'URL principale del portfolio e le sue varianti linguistiche
+  tramite il parametro ?lang=... per migliorare l'indicizzazione multilingua.
+  Nota: il file site.webmanifest è in formato JSON puro e non supporta commenti.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Pagina unica del portfolio -->
   <url>
+    <!-- Indirizzo canonico principale del sito pubblicato su GitHub Pages -->
     <loc>https://angie-albi.github.io/AngieAlbitres/</loc>
+
+    <!-- Versione in italiano -->
     <xhtml:link rel="alternate" hreflang="it" href="https://angie-albi.github.io/AngieAlbitres/?lang=it"/>
+    <!-- Versione in spagnolo -->
     <xhtml:link rel="alternate" hreflang="es" href="https://angie-albi.github.io/AngieAlbitres/?lang=es"/>
+    <!-- Versione in inglese -->
     <xhtml:link rel="alternate" hreflang="en" href="https://angie-albi.github.io/AngieAlbitres/?lang=en"/>
+    <!-- Versione predefinita per tutte le altre lingue o aree geografiche -->
     <xhtml:link rel="alternate" hreflang="x-default" href="https://angie-albi.github.io/AngieAlbitres/"/>
   </url>
 </urlset>
