@@ -279,15 +279,6 @@
   font-weight: 600;
 }
 
-.hero-profile {
-  margin: 0.55rem 0 0;
-  max-width: 40rem;
-  color: var(--aa-muted);
-  font-size: 1.02rem;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
 .hero-studies {
   margin: 0.2rem 0 0;
   color: var(--aa-muted);
@@ -382,6 +373,9 @@
   font-family: var(--aa-font-mono);
   font-size: 0.82rem;
   line-height: 1.45;
+  width: 100%;
+  max-width: 32rem;
+  justify-self: end;
 }
 
 /* I tre pallini decorativi in alto a sinistra della finestra terminale */
@@ -439,6 +433,7 @@
 
 .terminal-list dd {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------------------------------
@@ -469,6 +464,10 @@
   font-size: clamp(1.05rem, 0.4vw + 1rem, 1.2rem);
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+.prose p+p {
+  margin-top: 0.75rem;
 }
 
 .prose strong {
@@ -580,6 +579,126 @@
   border-color: var(--aa-accent);
 }
 
+/* Header and technical hierarchy for project cards */
+.project-card-header {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.project-context {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.22rem 0.48rem;
+  border: 1px solid var(--aa-border);
+  border-radius: 999px;
+  color: var(--aa-secondary);
+  font-family: var(--aa-font-mono);
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+.project-card .project-summary {
+  color: var(--aa-ink);
+  font-size: 0.96rem;
+}
+
+.project-keypoints {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.15rem 0 0;
+}
+
+.project-keypoints div {
+  min-width: 0;
+}
+
+.project-keypoints dt {
+  margin-bottom: 0.12rem;
+  color: var(--aa-secondary);
+  font-family: var(--aa-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.project-keypoints dd {
+  margin: 0;
+  color: var(--aa-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.project-card-footer {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.project-card-footer .chips {
+  align-content: end;
+}
+
+.project-card .card-actions {
+  width: 100%;
+  margin-top: 0;
+}
+
+.card-github {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--aa-border);
+  border-radius: 999px;
+  background: var(--aa-bg);
+  color: var(--aa-secondary);
+  font-family: var(--aa-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.card-github:hover,
+.card-github:focus-visible {
+  border-color: var(--aa-accent);
+  color: var(--aa-accent);
+}
+
+.card-demo {
+  background: var(--aa-accent);
+  border-color: var(--aa-accent);
+  color: var(--aa-on-accent);
+}
+
+.card-demo:hover,
+.card-demo:focus-visible {
+  border-color: var(--aa-accent);
+  color: var(--aa-on-accent);
+  filter: brightness(0.96);
+}
+
+.project-details {
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 359px) {
+  .project-card {
+    padding-inline: 0.85rem;
+  }
+
+  .card-actions {
+    display: grid;
+  }
+
+  .card-github,
+  .card-demo {
+    width: 100%;
+  }
+}
+
 /* Etichetta superiore ("In team" / "In autonomia" / nome canale nei contatti) */
 .eyebrow {
   margin: 0;
@@ -629,6 +748,27 @@ a.contact-value::after {
   font-size: 0.72rem;
 }
 
+.shot-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.35rem 0 0.1rem;
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--aa-border);
+  border-radius: 0.7rem;
+  background: #070b14;
+}
+
 .project-card p {
   margin: 0;
   color: var(--aa-ink);
@@ -641,6 +781,287 @@ a.contact-value::after {
   color: var(--aa-accent);
   font-family: var(--aa-font-mono);
   font-size: 0.75rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.card-actions .card-go {
+  margin-top: 0;
+}
+
+.card-demo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--aa-border);
+  border-radius: 999px;
+  background: var(--aa-bg);
+  color: var(--aa-secondary);
+  font-family: var(--aa-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.card-demo:hover {
+  border-color: var(--aa-secondary);
+  color: var(--aa-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5B. APPROCCIO, CASE STUDY, DETTAGLI ESPANDIBILI, COSA CERCO E LINGUE
+   -------------------------------------------------------------------------- */
+
+.approach-grid,
+.case-grid,
+.seeking-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.approach-grid .panel p,
+.seeking-grid .panel p,
+.case-summary p {
+  margin: 0;
+  color: var(--aa-ink);
+  line-height: 1.55;
+}
+
+.approach-grid .panel p+p,
+.seeking-grid .panel p+p {
+  margin-top: 0.5rem;
+}
+
+.case-facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.95rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--aa-border);
+}
+
+.case-facts div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.case-facts dt {
+  margin: 0;
+  color: var(--aa-secondary);
+  font-family: var(--aa-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-facts dd {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.case-process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.case-process-list li {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--aa-border);
+}
+
+.case-process-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.case-process-list span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--aa-secondary);
+  font-family: var(--aa-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-process-list p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.portfolio-details {
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--aa-border);
+  border-radius: var(--aa-radius);
+  background: var(--aa-surface);
+}
+
+.project-card .portfolio-details {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--aa-bg);
+}
+
+.portfolio-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--aa-accent);
+  font-family: var(--aa-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.portfolio-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.portfolio-details summary::after {
+  content: "+";
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.portfolio-details[open] summary::after {
+  content: "\2212";
+}
+
+.portfolio-details summary:focus-visible {
+  outline: 2px solid var(--aa-accent);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+
+.details-grid {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.75rem 0 0.5rem;
+  border-top: 1px solid var(--aa-border);
+}
+
+.details-grid h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--aa-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.details-grid p {
+  margin: 0 0 0.45rem;
+  color: var(--aa-muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.details-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.project-details-body {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.55rem 0 0.45rem;
+  border-top: 1px solid var(--aa-border);
+}
+
+.project-details-body h4 {
+  margin: 0 0 0.15rem;
+  color: var(--aa-secondary);
+  font-family: var(--aa-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-details-body p {
+  margin: 0;
+  color: var(--aa-muted);
+  font-size: 0.94rem;
+  line-height: 1.48;
+}
+
+.seeking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.seeking-list li {
+  position: relative;
+  padding-inline-start: 1.05rem;
+  line-height: 1.5;
+}
+
+.seeking-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.58rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--aa-secondary);
+}
+
+.lang-panel {
+  margin-top: 1.5rem;
+}
+
+.lang-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.lang-list div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--aa-border);
+}
+
+.lang-list div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.lang-list dt {
+  margin: 0;
+  font-weight: 600;
+}
+
+.lang-list dd {
+  margin: 0;
+  color: var(--aa-muted);
+  font-family: var(--aa-font-mono);
+  font-size: 0.82rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -843,6 +1264,11 @@ a.contact-value::after {
   .contact-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .shot-grid {
+    grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
 }
 
 /* Tablet grandi (>= 900px): la bento grid dello stack passa a 2 colonne,
@@ -854,6 +1280,20 @@ a.contact-value::after {
 
   .bento-wide {
     grid-column: 1 / -1;
+  }
+
+  .approach-grid,
+  .details-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .case-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: start;
+  }
+
+  .seeking-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -928,26 +1368,19 @@ a.contact-value::after {
   }
 }
 
-/* Schermi larghi (>= 1100px): griglia progetti asimmetrica a 6 colonne:
-   - i 2 progetti principali (--lead) occupano 3 colonne ciascuno (metà riga)
-   - gli altri 3 progetti occupano 2 colonne ciascuno (un terzo di riga) */
+/* Schermi larghi (>= 1100px): griglia progetti uniforme a 3 colonne */
 @media (min-width: 1100px) {
   .project-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .project-grid>.project-card {
-    grid-column: span 2;
+    grid-column: auto;
   }
 
-  .project-grid>.project-card--lead {
-    grid-column: span 3;
-  }
-
-  /* Le 4 card dei contatti su un'unica riga: la card Email (prima colonna) è
-     più larga delle altre così l'indirizzo resta su una sola riga senza tagli */
-  .contact-grid {
-    grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr));
+  .project-grid>.project-card--lead,
+  .project-grid>.project-card--feature {
+    grid-column: auto;
   }
 }
 
@@ -958,8 +1391,29 @@ a.contact-value::after {
     min-height: calc(100svh - var(--aa-header-h));
   }
 
+  .hero-grid {
+    align-content: center;
+  }
+
   .hero-copy {
     padding-top: 0.25rem;
+    text-align: center;
+  }
+
+  .hero-name {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-social {
+    justify-content: center;
+  }
+
+  .terminal {
+    justify-self: center;
   }
 }
 
@@ -1091,4 +1545,27 @@ svg {
 /* Colore personalizzato quando l'utente seleziona il testo col mouse */
 ::selection {
   background: color-mix(in srgb, var(--aa-accent) 28%, transparent);
+}
+
+/* Colonna principale della hero: gerarchia compatta e allineamento coerente */
+.hero-copy {
+  width: 100%;
+}
+
+.hero-name,
+.hero-role,
+.hero-studies,
+.pill {
+  text-wrap: balance;
+}
+
+/* Il terminale resta allineato al centro della propria colonna */
+.terminal {
+  width: 100%;
+  max-width: 32rem;
+  justify-self: end;
+}
+
+.terminal-list dd {
+  overflow-wrap: anywhere;
 }
