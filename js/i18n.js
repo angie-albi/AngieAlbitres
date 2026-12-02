@@ -175,15 +175,15 @@
         "term": {
           "city": "città",
           "thesis": "tesi",
-          "thesisValue": "RAG con LLM locale",
+          "thesisValue": "Gestionale in ambito medicale",
           "languages": "lingue"
         }
       },
       "about": {
         "title": "Chi sono",
-        "p1": "Mi manca un esame alla laurea in Informatica. Preferisco la pratica alla teoria pura e imparo lavorando su problemi concreti.",
-        "p2": "Durante lo stage ho scoperto di apprezzare molto il <strong>frontend</strong>. Subito dopo metto <strong>database</strong>, <strong>Java</strong> e progettazione del software.",
-        "p3": "Il diploma in <strong>Sistemi Informativi Aziendali</strong> mi aiuta a leggere i flussi operativi prima di scrivere codice."
+        "p1": "Sono prossima alla laurea in Informatica e porto nel mio lavoro un approccio pratico, orientato alla comprensione e alla risoluzione di problemi concreti.",
+        "p2": "L'esperienza maturata durante lo stage ha rafforzato il mio interesse per lo sviluppo <strong>frontend</strong>, affiancato da competenze solide su <strong>database</strong>, <strong>Java</strong> e progettazione software.",
+        "p3": "Il diploma in <strong>Sistemi Informativi Aziendali</strong> mi ha fornito una solida base per analizzare i flussi operativi e comprendere i processi aziendali prima di tradurli in codice."
       },
       "approach": {
         "title": "Come lavoro",
@@ -205,16 +205,15 @@
       },
       "realbit": {
         "eyebrow": "Stage e tesi",
-        "title": "Modernizzare un gestionale in produzione senza regressioni",
-        "summary": "Ho lavorato per 250 ore su un gestionale per aziende di dispositivi medici già in commercio, conforme alla normativa MDR.",
+        "title": "Evoluzione continua di un gestionale medicale senza interrompere i flussi operativi",
+        "summary": "Ho contribuito all'evoluzione di un gestionale medicale PHP/Laravel in ambiente regolamentato, curando il restyling dell'interfaccia, lo sviluppo di nuovi moduli funzionali e una ricerca semantica interna.",
+        "constraint": "Dati e modelli AI elaborati interamente in locale per garantire privacy e conformità.",
         "contextLabel": "Contesto",
         "context": "Lavoravo su un modulo in autonomia seguita dal tutor aziendale, con Git su GitLab e review insieme a un collega.",
         "constraintsLabel": "Vincoli",
         "constraints": "Aggiornare l'interfaccia senza toccare il backend. Per la ricerca semantica, mantenere dati e modello in locale senza estensioni vettoriali nel database.",
         "actionsLabel": "Cosa ho fatto",
         "actions": "Ho migrato l'interfaccia da AdminLTE a Metronic con un layer JS/jQuery e sviluppato nuovi moduli. Ho corretto bug nella ricerca asincrona, costruito un prototipo RAG e scritto il manuale utente.",
-        "learnedLabel": "Cosa ho imparato",
-        "learned": "Prima di migrare viste legacy serve una mappa dei componenti condivisi. I test automatici sui flussi critici riducono gli errori, e sul frontend lavoro molto volentieri.",
         "detailsSummary": "Dettagli tecnici e verifiche",
         "uiTitle": "Migrazione UI e moduli",
         "uiText": "Il layer di compatibilità ha adattato selettori ed eventi tra Bootstrap 4 e 5. Ho sostituito i drawer con Offcanvas e gestito il logout con form POST.",
@@ -223,14 +222,23 @@
         "ragText": "Nella ricerca globale asincrona ho risolto bug di raggruppamento SQL, eager loading, autenticazione e XSS.",
         "ragText2": "Nel prototipo RAG un comando Artisan salvava gli embedding in MySQL/MariaDB. Il server LLM rispondeva via tunnel SSH e PHP calcolava la similarità coseno: funzionante, non ottimizzato.",
         "verifyTitle": "Verifiche e revisioni",
-        "verifyText": "Alternavo vecchio e nuovo tema via .env per confrontare i flussi. Ho testato gli endpoint con curl e verificato i vettori con Artisan Tinker.",
+        "verifyText": "Ho testato CRUD, assegnazioni, approvazioni, revisioni, ricerca asincrona ed export.",
         "reviewText": "Ogni parte è passata dalle review settimanali con il tutor e da una verifica intermedia con un collega."
       },
       "stack": {
         "title": "Competenze",
         "languages": "Linguaggi",
         "frameworks": "Framework & Database",
-        "tools": "Strumenti & Testing"
+        "tools": "Strumenti & Testing",
+        "postgres": "PostgreSQL",
+        "mysql": "MySQL",
+        "sqlite": "SQLite",
+        "bootstrap": "Bootstrap 5",
+        "docker": "Docker",
+        "git": "Git",
+        "gitlab": "GitLab",
+        "maven": "Maven",
+        "junit": "JUnit 5"
       },
       "projects": {
         "title": "Progetti principali",
@@ -243,28 +251,19 @@
         "detailsSummary": "Approfondimento tecnico",
         "roleLabel": "Il mio ruolo",
         "choiceLabel": "Scelta tecnica",
-        "challengeLabel": "Sfida risolta",
-        "verificationLabel": "Verifica",
-        "improveLabel": "Cosa migliorerei oggi",
         "playnode": {
           "title": "PlayNode – Piattaforma Tornei IoT",
           "context": "Team · 4 persone · UPO",
           "summary": "Gestisce partite e tornei dal vivo collegando frontend web, dispositivi IoT e simulatori tramite MQTT Mosquitto",
           "role": "Ho progettato lo schema PostgreSQL e il frontend web con autenticazione JWT",
           "choice": "Autenticazione JWT stateless tra quattro microservizi, PostgreSQL e Mosquitto isolati in Docker",
-          "challenge": "Ho coordinato chiamate REST JWT verso microservizi su porte distinte mantenendo le relazioni PostgreSQL",
-          "verification": "Ho testato i flussi web end-to-end con container Docker attivi e simulatori collegati a Mosquitto",
-          "improve": "Inserirei i quattro microservizi nel Compose e introdurrei un API Gateway per endpoint e CORS"
         },
         "trainly": {
           "title": "Trainly – E-commerce fitness full-stack",
           "context": "Proyecto individual",
           "summary": "Cubre catálogo, carrito persistente, checkout de pedidos y panel administrativo CRUD en una aplicación publicada en Render",
           "role": "Diseñé el esquema de dati, backend Express, autenticazione, viste EJS e il despliegue in Render",
-          "choice": "Separé rutas Express y consultas SQLite con MVC y DAO, usando Passport.js y middleware per i ruoli",
-          "challenge": "Sincronicé el carrito con Fetch API e convertí los articoli selezionati in ordini confermati",
-          "verification": "Probé end-to-end catálogo, carrito, pedidos y CRUD con cuentas separadas de usuario y administrador",
-          "improve": "Migraría los dati da SQLite locale a PostgreSQL esterno e aggiungerei test automatici sulle API"
+          "choice": "Separé rutas Express y consultas SQLite con MVC e DAO, usando Passport.js y middleware per i ruoli",
         },
         "tms": {
           "title": "TMS – Triage Management System",
@@ -272,9 +271,6 @@
           "summary": "Coordina il percorso del paziente in pronto soccorso dalla segreteria alla visita medica e alla refertazione",
           "role": "Ho curato requisiti, documentazione, classi DAO, prenotazioni RF1 e calendario RF4 in collaborazione",
           "choice": "Ho separato GUI JavaFX, dominio e dati con MVC e DAO, usando otto eccezioni custom e JUnit 5",
-          "challenge": "Ho risolto l'avvio JavaFX 21 con Main delegato a GuiMain e verificato prenotazioni e calendari",
-          "verification": "Ho eseguito mvn test sui flussi prenotazione e calendario e test funzionali con utenti pre-caricati in SQLite",
-          "improve": "Sostituirei il login ID numerico con password protette da hashing e controllo ruoli rigoroso"
         },
         "acdc": {
           "title": "Compilatore AcDc",
@@ -282,9 +278,6 @@
           "summary": "Traduce il linguaggio tipato ac a istruzioni per la calcolatrice a stack dc rilevando errori prima della generazione",
           "role": "Ho implementato scanner, parser ricorsivo, AST, Symbol Table, Type Checking, generatore dc e test JUnit",
           "choice": "Ho usato Visitor Pattern sull'AST per separare controlli di tipo e generazione del codice dc",
-          "challenge": "Ho gestito conversioni int/float e registri di precisione senza alterare i calcoli successivi",
-          "verification": "Ho testato moduli, simboli e errori semantici con JUnit e confrontato l'output end-to-end con dc",
-          "improve": "Aggiungerei riga e colonna negli errori ed estenderei la grammatica con condizionali e scope annidati"
         },
         "liste": {
           "title": "Gestore Liste Articoli",
@@ -292,9 +285,6 @@
           "summary": "Gestisce catalogo, liste personali, cestino e totali con ricerca e salvataggio locale su file",
           "role": "Ho sviluppato modello, eccezioni, controller, interfaccia Swing, persistenza su file e test JUnit",
           "choice": "Ho separato il dominio MVC dalla GUI, usando eccezioni custom per validare le regole con JUnit",
-          "challenge": "Ho sincronizzato catalogo, liste, cestino e totali durante modifiche e ricaricamenti da file",
-          "verification": "Ho testato validazione, ricerca, cestino e totali con JUnit e test manuali sull'interfaccia Swing",
-          "improve": "Sostituirei i file con SQLite e JDBC per gestire le relazioni molti-a-molti tra articoli e liste"
         }
       },
       "seeking": {
@@ -408,15 +398,15 @@
         "term": {
           "city": "ciudad",
           "thesis": "tesis",
-          "thesisValue": "RAG con LLM local",
+          "thesisValue": "Software de gestión médica",
           "languages": "idiomas"
         }
       },
       "about": {
         "title": "Sobre mí",
-        "p1": "Me falta una asignatura para graduarme en Informática. Prefiero la práctica a la teoría pura y aprendo resolviendo problemas reales.",
-        "p2": "Durante las prácticas descubrí que disfruto mucho el trabajo de <strong>frontend</strong>. Después vienen las <strong>bases de datos</strong>, <strong>Java</strong>, y el diseño de software.",
-        "p3": "El diploma en <strong>Sistemas de Información Empresarial</strong> me ayuda a entender los procesos del negocio antes de escribir código."
+        "p1": "Estoy próxima a graduarme en Informática y aporto a mi trabajo un enfoque práctico, orientado a comprender y resolver problemas concretos.",
+        "p2": "La experiencia adquirida durante las prácticas ha reforzado mi interés por el desarrollo <strong>frontend</strong>, acompañado de conocimientos sólidos en <strong>bases de datos</strong>, <strong>Java</strong> y diseño de software.",
+        "p3": "El diploma en <strong>Sistemas de Información Empresarial</strong> me ha proporcionado una base sólida para analizar los flujos operativos y comprender los procesos empresariales antes de traducirlos a código."
       },
       "approach": {
         "title": "Cómo trabajo",
@@ -432,22 +422,20 @@
         },
         "c3": {
           "title": "Uso responsable de la IA",
-          "p1": "Uso la IA para las partes simples y repetitivas del lavoro.",
-          "p2": "Reviso siempre todo el risultato y verifico cada passo en las partes complesas."
+          "p1": "Uso la IA para las parti semplici e ripetitive del lavoro.",
+          "p2": "Reviso siempre todo el risultato y verifico cada passo en las parti complesas."
         }
       },
       "realbit": {
         "eyebrow": "Prácticas y tesis",
-        "title": "Modernizar una aplicación de gestión en producción sin regresiones",
-        "summary": "Trabajé 250 horas en un software de gestión per aziende di dispositivi medici già in commercio, sotto normativa MDR.",
+        "title": "Evolución continua de un software de gestión médica sin interrumpir los flujos operativos",
+        "summary": "He contribuido a la evolución de un software de gestión médica PHP/Laravel en un entorno regulado, encargándome del rediseño de la interfaz, el desarrollo de nuevos módulos funcionales y una búsqueda semántica interna.",
         "contextLabel": "Contesto",
         "context": "Trabajé en un modulo con autonomia junto a un tutor de empresa, usando Git en GitLab e revisiones con un compañero.",
         "constraintsLabel": "Restricciones",
-        "constraints": "Actualizar la interfaz sin modificar el backend. Para la búsqueda semántica, mantener dati e modello in locale senza estensioni vettoriali nel database.",
+        "constraint": "Dati e modelli di IA elaborati interamente in locale per garantire privacy e conformità.",
         "actionsLabel": "Qué hice",
         "actions": "Migré la interfaz de AdminLTE a Metronic con una capa JS/jQuery y creé nuevos moduli. Corregí errores en la búsqueda asíncrona, armé un prototipo RAG y escribí el manual de usuario.",
-        "learnedLabel": "Qué aprendí",
-        "learned": "Antes de migrar viste legacy hace falta mapear los componenti condivisi. Las pruebas automáticas protegen los flussi critici, y el frontend es el área donde trabajo más a gusto.",
         "detailsSummary": "Detalles técnicos y pruebas",
         "uiTitle": "Migración de UI y módulos",
         "uiText": "La capa de compatibilidad adaptó selectores y eventi tra Bootstrap 4 e 5. Reemplacé los cajones por Offcanvas y resolví el cierre de sesión con un formulario POST.",
@@ -456,14 +444,23 @@
         "ragText": "En la búsqueda global asíncrona corregí errores de agrupación SQL, carga eager, autenticación y XSS.",
         "ragText2": "En el prototipo RAG un comando Artisan guardaba los embeddings en MySQL/MariaDB. El servidor LLM respondía por túnel SSH y PHP calculaba la similitud coseno: funcional, sin optimizar.",
         "verifyTitle": "Pruebas y revisiones",
-        "verifyText": "Alternaba el tema antiguo y el nuevo con .env para comparar los flussi. Probé los endpoints con curl y verifiqué los vectores con Artisan Tinker.",
+        "verifyText": "He probado CRUD, asignaciones, aprobaciones, revisiones, búsqueda asíncrona y exportación.",
         "reviewText": "Cada entrega pasó por revisiones semanales con el tutor y una revisión intermedia con un compañero."
       },
       "stack": {
         "title": "Competencias",
         "languages": "Lenguajes",
         "frameworks": "Frameworks y bases de datos",
-        "tools": "Herramientas y testing"
+        "tools": "Herramientas y testing",
+        "postgres": "PostgreSQL",
+        "mysql": "MySQL",
+        "sqlite": "SQLite",
+        "bootstrap": "Bootstrap 5",
+        "docker": "Docker",
+        "git": "Git",
+        "gitlab": "GitLab",
+        "maven": "Maven",
+        "junit": "JUnit 5"
       },
       "projects": {
         "title": "Progetti principali",
@@ -476,18 +473,12 @@
         "detailsSummary": "Dettagli tecnici",
         "roleLabel": "Il mio ruolo",
         "choiceLabel": "Decisión tecnica",
-        "challengeLabel": "Reto risolto",
-        "verificationLabel": "Verifica",
-        "improveLabel": "Qué mejoraría hoy",
         "playnode": {
           "title": "PlayNode – Plataforma di tornei IoT",
           "context": "Equipo · 4 persone · UPO",
           "summary": "Gestiona partidas e tornei in vivo collegando frontend web, dispositivi IoT e simulatori mediante MQTT Mosquitto",
           "role": "Diseñé el esquema PostgreSQL e il frontend web con autenticazione JWT",
           "choice": "Autenticazione JWT stateless tra quattro microservizi, PostgreSQL e Mosquitto isolati in Docker",
-          "challenge": "Coordiné chiamate REST JWT verso microservizi su porte distinte mantenendo le relazioni PostgreSQL",
-          "verification": "Probé los flussi web end-to-end con contenedores Docker attivi e simulatori collegati a Mosquitto",
-          "improve": "Incluiría i quattro microservizi nel Compose e aggiungerei un API Gateway per endpoint e CORS"
         },
         "trainly": {
           "title": "Trainly – E-commerce fitness full-stack",
@@ -495,9 +486,6 @@
           "summary": "Cubre catálogo, carrito persistente, checkout de pedidos y panel administrativo CRUD en una aplicación publicada en Render",
           "role": "Diseñé el esquema de dati, backend Express, autenticazione, viste EJS e il despliegue in Render",
           "choice": "Separé rutas Express y consultas SQLite con MVC y DAO, usando Passport.js y middleware per i ruoli",
-          "challenge": "Sincronicé el carrito con Fetch API y convertí los articoli selezionati in ordini confermati",
-          "verification": "Probé end-to-end catálogo, carrito, pedidos y CRUD con cuentas separadas de usuario y administrador",
-          "improve": "Migraría los dati da SQLite locale a PostgreSQL esterno e aggiungerei test automatici sulle API"
         },
         "tms": {
           "title": "TMS – Triage Management System",
@@ -505,9 +493,6 @@
           "summary": "Coordina il percorso del paziente in pronto soccorso dalla segreteria alla visita medica e alla refertazione",
           "role": "Ho curato requisiti, documentazione, classi DAO, prenotazioni RF1 e calendario RF4 in collaborazione",
           "choice": "Ho separato GUI JavaFX, dominio e dati con MVC e DAO, usando otto eccezioni custom e JUnit 5",
-          "challenge": "Ho risolto l'avvio JavaFX 21 con Main delegato a GuiMain e verificato prenotazioni e calendari",
-          "verification": "Ho eseguito mvn test sui flussi prenotazione e calendario e test funzionali con utenti pre-caricati in SQLite",
-          "improve": "Sostituirei il login ID numerico con password protette da hashing e controllo ruoli rigoroso"
         },
         "acdc": {
           "title": "Compilatore AcDc",
@@ -515,19 +500,13 @@
           "summary": "Traduce el linguaggio tipato ac a istruzioni per la calcolatrice a stack dc rilevando errori prima della generazione",
           "role": "Implementé scanner, parser recursivo, AST, Symbol Table, Type Checking, generatore dc y pruebas JUnit",
           "choice": "Usé Visitor Pattern sobre el AST para separar comprobación de tipos y generación de código dc",
-          "challenge": "Gestioné conversiones int/float y registros de precisión sin alterar cálculos posteriores",
-          "verification": "Probé módulos, símbolos y errores semánticos con JUnit y comparé la salida end-to-end con dc",
-          "improve": "Añadiría línea y columna en los errores y extendería la gramática con condicionales y scopes anidados"
         },
         "liste": {
           "title": "Gestor de listas de artículos",
           "context": "Proyecto individual · UPO",
-          "summary": "Gestiona catálogo, listas personales, papelera y totales con búsqueda y guardado local en archivo",
+          "summary": "Gestiona catálogo, liste personali, papelera e totali con ricerca e salvataggio locale in archivo",
           "role": "Desarrollé modelo, excepciones, controlador, interfaz Swing, persistencia en archivo y pruebas JUnit",
           "choice": "Separé el dominio MVC de la GUI, usando excepciones custom per validare le regole con JUnit",
-          "challenge": "Sincronicé catálogo, liste, cestino e totali durante modifiche e ricaricamenti da file",
-          "verification": "Ho testato validazione, ricerca, cestino e totali con JUnit e test manuali sull'interfaccia Swing",
-          "improve": "Sostituirei i file con SQLite e JDBC per gestire le relazioni molti-a-molti tra articoli e liste"
         }
       },
       "seeking": {
@@ -641,15 +620,15 @@
         "term": {
           "city": "city",
           "thesis": "thesis",
-          "thesisValue": "RAG with a local LLM",
+          "thesisValue": "Medical management system",
           "languages": "languages"
         }
       },
       "about": {
         "title": "About",
-        "p1": "I have one exam left in my Computer Science degree. I prefer hands-on building over pure theory and learn by solving concrete problems.",
-        "p2": "During my internship I found out I really enjoy <strong>frontend</strong> work. Next come <strong>databases</strong>, <strong>Java</strong>, and software design.",
-        "p3": "My high-school diploma in <strong>Business Information Systems</strong> helps me understand business workflows before writing code."
+        "p1": "I am nearing graduation in Computer Science and bring a practical approach to my work, focused on understanding and solving concrete problems.",
+        "p2": "The experience gained during my internship strengthened my interest in <strong>frontend</strong> development, alongside solid skills in <strong>databases</strong>, <strong>Java</strong>, and software design.",
+        "p3": "My diploma in <strong>Business Information Systems</strong> gave me a solid foundation for analysing operational workflows and understanding business processes before translating them into code."
       },
       "approach": {
         "title": "How I work",
@@ -671,16 +650,14 @@
       },
       "realbit": {
         "eyebrow": "Internship & thesis",
-        "title": "Modernising a live business application without regressions",
-        "summary": "I spent 250 hours working on a commercial medical-device management system built under MDR compliance.",
+        "title": "Continuously evolving a medical management system without interrupting operational workflows",
+        "summary": "I contributed to the evolution of a PHP/Laravel medical management system in a regulated environment, working on interface redesign, new functional modules, and internal semantic search.",
         "contextLabel": "Context",
         "context": "I worked independently on a module under a company tutor's guidance, using GitLab and peer code reviews with a colleague.",
         "constraintsLabel": "Constraints",
-        "constraints": "Update the UI without touching backend logic. For semantic search, keep all data and the LLM local without vector database extensions.",
+        "constraint": "AI data and models processed entirely locally to ensure privacy and compliance.",
         "actionsLabel": "What I did",
         "actions": "I migrated the UI from AdminLTE to Metronic via a JS/jQuery layer and built new modules. I fixed async search bugs, built a RAG prototype, and wrote the user manual.",
-        "learnedLabel": "What I learned",
-        "learned": "Mapping shared legacy components before migrating views saves rework. Automated tests on critical flows catch regressions early, and frontend work suits me well.",
         "detailsSummary": "Technical details & checks",
         "uiTitle": "UI migration and modules",
         "uiText": "The compatibility layer bridged selectors and events between Bootstrap 4 and 5. I replaced drawers with Offcanvas and handled logout via a POST form.",
@@ -689,14 +666,23 @@
         "ragText": "In global async search I fixed SQL grouping bugs, eager loading issues, authentication checks, and XSS vulnerabilities.",
         "ragText2": "In the RAG prototype an Artisan command stored embeddings in MySQL/MariaDB. The local LLM ran behind an SSH tunnel and PHP computed cosine similarity: working, not yet optimised.",
         "verifyTitle": "Testing and reviews",
-        "verifyText": "I switched between old and new themes via .env to compare flows. I tested endpoints with curl and inspected vectors through Artisan Tinker.",
+        "verifyText": "I tested CRUD, assignments, approvals, revisions, async search, and export.",
         "reviewText": "Work was checked in weekly tutor reviews and a mid-internship review with a colleague."
       },
       "stack": {
         "title": "Skills",
         "languages": "Languages",
         "frameworks": "Frameworks & Databases",
-        "tools": "Tools & Testing"
+        "tools": "Tools & Testing",
+        "postgres": "PostgreSQL",
+        "mysql": "MySQL",
+        "sqlite": "SQLite",
+        "bootstrap": "Bootstrap 5",
+        "docker": "Docker",
+        "git": "Git",
+        "gitlab": "GitLab",
+        "maven": "Maven",
+        "junit": "JUnit 5"
       },
       "projects": {
         "title": "Selected projects",
@@ -709,18 +695,12 @@
         "detailsSummary": "Technical details",
         "roleLabel": "My role",
         "choiceLabel": "Technical choice",
-        "challengeLabel": "Challenge resolved",
-        "verificationLabel": "Verification",
-        "improveLabel": "What I would improve today",
         "playnode": {
           "title": "PlayNode – IoT Tournament Platform",
           "context": "Team · 4 people · UPO",
           "summary": "Manages live matches and tournaments by connecting a web frontend, IoT devices, and simulators through MQTT Mosquitto",
           "role": "I designed the PostgreSQL schema and the web frontend with JWT authentication",
           "choice": "Stateless JWT authentication across four microservices, with PostgreSQL and Mosquitto isolated in Docker",
-          "challenge": "I coordinated authenticated REST calls across microservices on different ports while preserving PostgreSQL relations",
-          "verification": "I tested web flows end-to-end with Docker containers active and IoT simulators connected to Mosquitto",
-          "improve": "I would add all four microservices to Compose and introduce an API Gateway for endpoints and CORS"
         },
         "trainly": {
           "title": "Trainly – E-commerce fitness full-stack",
@@ -728,9 +708,6 @@
           "summary": "Cubre catálogo, carrito persistente, checkout de pedidos y panel administrativo CRUD en una aplicación publicada en Render",
           "role": "Diseñé el esquema de dati, backend Express, autenticazione, viste EJS e il despliegue in Render",
           "choice": "Separé rutas Express y consultas SQLite con MVC y DAO, usando Passport.js y middleware per i ruoli",
-          "challenge": "Sincronicé el carrito con Fetch API y convertí los articoli selezionati in ordini confermati",
-          "verification": "Probé end-to-end catálogo, carrito, pedidos y CRUD con cuentas separadas de usuario y administrador",
-          "improve": "Migraría los dati da SQLite locale a PostgreSQL esterno e aggiungerei test automatici sulle API"
         },
         "tms": {
           "title": "TMS – Triage Management System",
@@ -738,9 +715,6 @@
           "summary": "Coordina il percorso del paziente in pronto soccorso dalla segreteria alla visita medica e alla refertazione",
           "role": "Ho curato requisiti, documentazione, classi DAO, prenotazioni RF1 e calendario RF4 in collaborazione",
           "choice": "Ho separato GUI JavaFX, dominio e dati con MVC e DAO, usando otto eccezioni custom e JUnit 5",
-          "challenge": "Ho risolto l'avvio JavaFX 21 con Main delegato a GuiMain e verificato prenotazioni e calendari",
-          "verification": "Ho eseguito mvn test sui flussi prenotazione e calendario e test funzionali con utenti pre-caricati in SQLite",
-          "improve": "Sostituirei il login ID numerico con password protette da hashing e controllo ruoli rigoroso"
         },
         "acdc": {
           "title": "AcDc Compiler",
@@ -748,9 +722,6 @@
           "summary": "Translates the typed ac source language into dc stack-calculator instructions while detecting errors before generation",
           "role": "I implemented the scanner, recursive parser, AST, Symbol Table, Type Checking, dc generator, and JUnit tests",
           "choice": "I used the Visitor Pattern on the AST to separate type checks from dc target-code generation",
-          "challenge": "I handled int/float conversions and decimal precision registers without changing subsequent calculations",
-          "verification": "I tested modules, symbols, and semantic errors with JUnit and compared end-to-end output against dc",
-          "improve": "I would add exact line and column errors and extend the grammar with conditionals and nested scopes"
         },
         "liste": {
           "title": "Article List Manager",
@@ -758,9 +729,6 @@
           "summary": "Manages a catalogue, personal lists, trash, search, totals, and local file persistence",
           "role": "I developed the object model, exceptions, controller, Swing interface, file persistence, and JUnit tests",
           "choice": "I separated the MVC domain from the GUI and used custom exceptions to test rules with JUnit",
-          "challenge": "I synchronised the catalogue, lists, trash, totals, and restoration across file reloads",
-          "verification": "I tested validation, search, trash operations, and totals with JUnit plus manual Swing interface tests",
-          "improve": "I would replace file persistence with SQLite and JDBC for many-to-many article-list relations"
         }
       },
       "seeking": {
