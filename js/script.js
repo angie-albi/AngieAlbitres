@@ -11,7 +11,7 @@
 
 (function () {
   /* ------------------------------------------------------------------------
-     1. RIFERIMENTI INIZIALI E STATO DELL'APPLICAZIONE
+     1. RIFERIMENTI INIZIALI E STATO DELL'APPLICAZIONE 
      ------------------------------------------------------------------------ */
 
   // Elemento radice <html> su cui vengono impostati "lang" e "data-bs-theme"
@@ -439,38 +439,38 @@
   if (toTop) {
     window.addEventListener("scroll", function () {
       toTop.classList.toggle("is-on", window.scrollY > 480);
-  }, { passive: true }); // passive: true migliora la fluidità dello scorrimento
-}
+    }, { passive: true }); // passive: true migliora la fluidità dello scorrimento
+  }
 
   // 6.8 Gestione automatica del menu mobile Offcanvas
   if (menu) {
-  // Chiude il drawer laterale quando si clicca una voce di navigazione interna (#...)
-  each(menu.querySelectorAll("a[href^='#']"), function (link) {
-    link.addEventListener("click", function () {
-      var instance = window.bootstrap && window.bootstrap.Offcanvas.getInstance(menu);
-      if (instance) {
-        instance.hide();
-      }
+    // Chiude il drawer laterale quando si clicca una voce di navigazione interna (#...)
+    each(menu.querySelectorAll("a[href^='#']"), function (link) {
+      link.addEventListener("click", function () {
+        var instance = window.bootstrap && window.bootstrap.Offcanvas.getInstance(menu);
+        if (instance) {
+          instance.hide();
+        }
+      });
     });
-  });
-  // Ripulisce eventuali attributi ARIA quando il menu si chiude
-  menu.addEventListener("hidden.bs.offcanvas", syncNav);
-  // Se si allarga la finestra fino al breakpoint desktop, chiude l'offcanvas e ripristina la navbar
-  if (typeof desktop.addEventListener === "function") {
-    desktop.addEventListener("change", function (event) {
-      var instance;
-      if (!event.matches || !window.bootstrap) {
-        return;
-      }
-      instance = window.bootstrap.Offcanvas.getInstance(menu);
-      if (instance) {
-        instance.hide();
-      }
-      syncNav();
-    });
+    // Ripulisce eventuali attributi ARIA quando il menu si chiude
+    menu.addEventListener("hidden.bs.offcanvas", syncNav);
+    // Se si allarga la finestra fino al breakpoint desktop, chiude l'offcanvas e ripristina la navbar
+    if (typeof desktop.addEventListener === "function") {
+      desktop.addEventListener("change", function (event) {
+        var instance;
+        if (!event.matches || !window.bootstrap) {
+          return;
+        }
+        instance = window.bootstrap.Offcanvas.getInstance(menu);
+        if (instance) {
+          instance.hide();
+        }
+        syncNav();
+      });
+    }
   }
-}
 
-// Sincronizza lo stato accessibile del menu al caricamento completo del DOM
-document.addEventListener("DOMContentLoaded", syncNav);
-}) ();
+  // Sincronizza lo stato accessibile del menu al caricamento completo del DOM
+  document.addEventListener("DOMContentLoaded", syncNav);
+})();
