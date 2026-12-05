@@ -1,7 +1,7 @@
 {
-  "name": "Angie Albitres ",
+  "name": "Angie Albitres",
   "short_name": "AA",
-  "description": "Portfolio di Angie Albitres , Junior Software Developer.",
+  "description": "Portfolio di Angie Albitres, Junior Software Developer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

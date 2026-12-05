@@ -236,6 +236,7 @@
     setMeta('meta[property="og:locale"]', locales[lang]);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
+    setMeta('meta[property="og:image:alt"]', lookup("meta.imageAlt") || "Angie Albitres, Junior Software Developer");
     translate();
     // Ri-renderizza l'etichetta accessibile del bottone tema nella nuova lingua
     paintTheme(root.getAttribute("data-bs-theme") || "light");
